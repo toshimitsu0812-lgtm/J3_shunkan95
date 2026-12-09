@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4c542">
+<title>瞬間英作文95｜DAILY ENGLISH TRAINING</title>
+<style>
+:root{--bg:#fff;--panel:#fff;--text:#111;--muted:#555;--line:#111;--yellow:#f4c542;--yellow-pale:#fff8dc;--green:#e7f5be;--red:#ffe2dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.65}
+header{padding:22px 5vw 16px;border-bottom:1px solid #d5d5d5;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff}
+header h1{font-size:clamp(22px,3vw,34px);margin:0;font-weight:850;letter-spacing:.02em}
+header p{color:#555;font-size:14px;margin:5px 0 0}
+.header-side{font-size:12px;font-weight:800;letter-spacing:.08em;color:#555;border:1.5px solid #111;border-radius:999px;padding:7px 12px}
+main{max-width:1200px;margin:0 auto;padding:22px 4vw 36px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tabs,.controls{display:flex;gap:8px;flex-wrap:wrap}
+button,select,textarea,input{font:inherit}
+button,select{border:2px solid #111;border-radius:10px;padding:12px 17px;background:#fff;color:#111;cursor:pointer;font-weight:700;transition:background .15s,transform .15s}
+button:hover{background:#fff8dc}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+button.active,button.primary{background:var(--yellow);color:#111;border-color:#111;font-weight:850}
+button:disabled{opacity:.45;cursor:not-allowed}
+.tabs button{min-width:200px;flex:1}
+.controls select{min-width:160px;max-width:100%}
+.card{background:#fff;border:2px solid #111;border-radius:18px;padding:16px clamp(14px,3vw,28px) 18px;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;box-shadow:0 8px 22px #00000012}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:15px;flex-wrap:wrap}
+.pill{border:1.5px solid #111;border-radius:999px;padding:6px 12px;color:#111;background:#fff;font-weight:750;font-size:13px}
+.progress{height:7px;background:#e5e5e5;border-radius:20px;overflow:hidden;margin:7px 0 9px}
+.progress span{display:block;height:100%;background:var(--yellow);width:0;transition:width .2s;border-radius:20px}
+.content{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:center;gap:7px;flex:0 0 auto;padding:3px 0}
+.prompt-label{display:none!important}
+.prompt{font-size:clamp(21px,2.25vw,29px);line-height:1.42;font-weight:850;max-width:950px;overflow-wrap:anywhere;text-align:center;margin:2px auto 5px}
+.subprompt{display:none!important}
+.timer-area{width:min(620px,94%);margin:5px auto 0;text-align:center}
+.timer-number{font-size:clamp(52px,8vw,82px);line-height:1.08;font-weight:900;font-variant-numeric:tabular-nums}
+.timer-wrap{height:12px;background:#e5e5e5;border-radius:20px;overflow:hidden;margin-top:12px}
+.timer-bar{height:100%;width:100%;background:var(--yellow);transform-origin:left;transition:width .08s linear}
+.timer-caption{font-size:12px;color:#555;font-weight:800;letter-spacing:.1em;margin-top:5px}
+textarea,input[type=text]{width:100%;border:2px solid #111;border-radius:10px;background:#fff;padding:13px 15px;font-size:16px;line-height:1.55}
+textarea{min-height:62px;resize:vertical;max-width:950px;display:block;margin:0 auto;padding:9px 12px}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:8px}
+.actions button{font-size:clamp(15px,1.7vw,18px);padding:10px 18px;min-width:130px}
+.hint-box{display:none;margin:7px auto 0;max-width:950px;width:100%;padding:9px 12px;text-align:left;background:#fff8dc;border:1.5px solid #111;border-radius:10px;font-size:13px}
+.hint-box.show{display:block}
+.answer-box{display:none;margin:7px auto 0;padding:11px 13px;background:#fff9e8;border:2px solid #111;border-radius:12px;max-width:1080px;width:100%}
+ .answer-box.show{display:block}
+.your-answer-box{display:none;margin:0 auto 8px;padding:8px 11px;max-width:1080px;width:100%;background:#ffe2dc;border:1.5px solid #a94436;border-radius:9px;text-align:left;overflow-wrap:anywhere}
+.your-answer-box.show{display:block}
+.your-answer-box.near{background:#fff0bd;border-color:#9a6a00}
+.your-answer-box.accepted{background:#e7f5be;border-color:#47721f}
+.your-answer-box.note{background:#f1f1f1;border-color:#777}
+.your-answer-label{font-size:11px;font-weight:900;letter-spacing:.06em;color:#7d2a1c;margin-bottom:2px}
+.your-answer-box.near .your-answer-label{color:#785000}
+.your-answer-box.accepted .your-answer-label{color:#365d16}
+.your-answer-box.note .your-answer-label{color:#444}
+.your-answer-text{font-size:15px;font-weight:750;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer-label{font-size:13px;color:#555;font-weight:800;text-align:center;letter-spacing:.08em}
+.answer-en{font-size:clamp(20px,2.15vw,27px);font-weight:850;line-height:1.43;text-align:center;overflow-wrap:anywhere;margin-top:3px}
+.explanation{margin-top:7px;padding:8px 11px;background:#fff;border:1px solid #d5d5d5;border-left:5px solid var(--yellow);border-radius:8px;font-size:13px;line-height:1.45;text-align:left}
+.feedback{display:none;margin:7px auto 0;padding:8px 11px;border:2px solid #111;border-radius:9px;font-weight:800;max-width:950px;text-align:center;font-size:14px;line-height:1.4}
+.feedback.good{display:block;background:var(--green)}
+.feedback.near{display:block;background:#fff0bd}
+.feedback.bad{display:block;background:var(--red)}
+.feedback-phrase{display:none;margin:5px auto 0;padding:7px 12px;max-width:950px;text-align:center;font-size:clamp(16px,2vw,20px);font-weight:950;letter-spacing:.02em;color:#111;background:#fff4c2;border:1.5px solid #111;border-radius:9px}
+.feedback-phrase.show{display:block;animation:reactionPop .34s cubic-bezier(.2,.85,.25,1.2)}
+@keyframes reactionPop{0%{opacity:0;transform:translateY(5px) scale(.94)}65%{opacity:1;transform:translateY(-1px) scale(1.025)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px auto 0;max-width:1000px;width:100%}
+.quiz-option{text-align:left;min-height:76px;display:flex;gap:13px;align-items:center;background:#fff;border:2px solid #111;border-radius:10px;box-shadow:none;font-size:17px;padding:15px 17px}
+.quiz-option .letter{font-size:15px;font-weight:900;background:var(--yellow);color:#111;border:1.5px solid #111;border-radius:50%;width:31px;height:31px;display:grid;place-items:center;flex:none}
+.quiz-option.correct{background:var(--green)}.quiz-option.wrong{background:var(--red)}.quiz-option:disabled{opacity:1;cursor:default}
+.stress-word{color:#8a5100;background:linear-gradient(transparent 62%,#ffe28a 62%);font-weight:950;padding:0 .025em}
+.stress-legend{font-size:12px;color:#555;text-align:center;margin:7px 0 0}
+.cloze-sentence{font-size:clamp(19px,2vw,25px);font-weight:800;line-height:1.5;text-align:center;max-width:1000px;margin:3px auto 8px;overflow-wrap:anywhere}
+.cloze-gap{display:inline-block;min-width:118px;padding:0 8px;border-bottom:3px solid #a56a00;color:#a56a00;letter-spacing:.08em}
+.cloze-area{width:100%;max-width:1000px;margin:0 auto}.cloze-area>.prompt-label{display:none!important}
+.number-map{margin-top:20px}
+.number-map-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.number-map-head h2{margin:0}
+.number-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#555;margin:8px 0 12px}
+.legend-dot{display:inline-block;width:10px;height:10px;border:1px solid #111;border-radius:3px;margin-right:4px;vertical-align:middle}
+.legend-dot.new{background:#fff}.legend-dot.wrong{background:#ffd8d2}.legend-dot.near{background:#ffe7a3}.legend-dot.correct-once{background:#d9ecff}.legend-dot.mastered{background:#d9f2c4}.legend-dot.viewed{background:#e9e9e9}
+.number-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.number-btn{padding:7px 4px;min-width:0;min-height:36px;border-radius:8px;font-size:13px;font-weight:800;background:#fff}
+.number-btn.unlearned{background:#fff}.number-btn.wrong{background:#ffd8d2}.number-btn.near{background:#ffe7a3}.number-btn.correct-once{background:#d9ecff}.number-btn.mastered{background:#d9f2c4}.number-btn.viewed{background:#e9e9e9}
+.number-btn.current{outline:3px solid #8a5100;outline-offset:1px}
+.number-count{font-weight:850;font-size:13px;color:#333}
+.sound-key{font-size:12px;color:#555;line-height:1.8;margin-top:8px}
+@media(max-width:560px){.number-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.number-btn{padding:6px 1px;font-size:12px}}
+.voice-tools{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.voice-tools select{max-width:100%;font-size:13px;padding:8px 10px}
+.voice-status,.small{font-size:12px;color:#555}
+.bottom-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px;flex-wrap:wrap}
+.bottom-nav .actions{margin:0}
+.dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.dashboard-card{border:2px solid #111;border-radius:16px;background:#fff;padding:20px;box-shadow:0 5px 15px #0000000c;min-width:0}
+.dashboard-card h2{font-size:16px;margin:0 0 12px;letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.stat{border:1.5px solid #111;border-radius:10px;padding:9px 11px;font-size:11px;color:#555;font-weight:800}
+.stat b{display:block;color:#111;font-size:22px;line-height:1.3}
+.rank-box{display:flex;align-items:center;justify-content:space-between;gap:8px;border:2px solid #111;border-radius:10px;padding:12px;margin-bottom:12px}
+.rank-name{display:inline-block;font-size:20px;color:#111;background:var(--yellow);font-weight:900;padding:2px 9px;border-radius:6px}
+.rank-desc{font-size:12px;color:#555;margin-top:5px}
+.rank-meter{height:10px;background:#e5e5e5;border:1px solid #111;border-radius:20px;margin-top:9px;overflow:hidden}.rank-meter span{height:100%;display:block;background:var(--yellow)}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.calendar-head button{padding:5px 12px;min-width:40px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday{text-align:center;font-size:12px;font-weight:850;color:#555;padding:4px 0}
+.day{min-height:36px;display:grid;place-items:center;border:1.5px solid #d5d5d5;border-radius:8px;background:#fff;font-size:13px;position:relative;padding:3px}
+.day.empty{border-color:transparent;background:transparent}.day.today{border:2px solid #111;font-weight:900}.day.studied{background:var(--yellow);border:1.5px solid #111;font-weight:900}.day.studied:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#111;bottom:3px;right:4px}.day.selected{outline:2px solid #555;outline-offset:1px}
+.calendar-info{font-size:12px;color:#555;margin-top:9px;min-height:20px}
+.goal{margin-top:12px}.goal-line{display:flex;justify-content:space-between;font-size:13px;font-weight:800;gap:8px}.goalbar{height:10px;background:#e5e5e5;border:1px solid #111;border-radius:20px;margin-top:6px;overflow:hidden}.goalbar span{height:100%;display:block;background:var(--yellow)}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{border:1.5px solid #111;border-radius:9px;background:#fff;padding:11px}.mini span{display:block;font-size:11px;color:#555}.mini b{font-size:21px}
+.voice-status-block{font-size:13px;color:#555;margin-top:9px;line-height:1.6}
+.complete{text-align:center;padding:35px 10px}.complete h2{font-size:clamp(24px,3vw,32px);margin:12px 0}.complete p{color:#555}
+.hidden{display:none!important}
+#afterActions:not(.hidden){position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:1000;width:min(620px,calc(100vw - 24px));margin:0;padding:10px;background:#fff;border:2px solid #111;border-radius:14px;box-shadow:0 7px 24px #0003;}
+#afterActions button{width:100%;min-height:52px;font-size:18px;font-weight:900;}
+body:has(#afterActions:not(.hidden)){padding-bottom:78px}
+@media(max-width:700px){header{padding:18px}.header-side{display:none}main{padding:16px 14px 28px}.dashboard{grid-template-columns:1fr}.card{padding:20px}.prompt{font-size:clamp(22px,4.2vw,30px)}.answer-en{font-size:clamp(21px,4vw,29px)}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-options{grid-template-columns:1fr}.tabs{width:100%}.tabs button{min-width:100%;flex:1}.controls{width:100%}.controls select{flex:1;min-width:0;width:100%}.toolbar{align-items:stretch}.card{padding:17px}.actions button{flex:1;min-width:125px}.bottom-nav{align-items:stretch}.bottom-nav>.small{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>瞬間英作文95</h1><p>考える・口に出す・使いこなす。毎日少しずつ、95文をマスターしよう。</p></div>
+ <div class="header-side">95 SENTENCES · DAILY MASTERY</div>
+</header>
+<main>
+ <div class="toolbar">
+  <div class="tabs">
+   <button id="modeOral" class="active">① 10秒以内に英語で言おう</button>
+   <button id="modePractice">② 瞬間英作文（タイマーなし）</button>
+   <button id="modeCloze">③ 文法ポイント空所補充</button>
+   <button id="modeGrammar">④ 文法重要ポイント4択クイズ</button>
+  </div>
+  <div class="controls">
+   <select id="category" aria-label="出題範囲"></select>
+   <select id="numberFilter" aria-label="学習状況で絞り込み">
+    <option value="all">全問題</option><option value="unlearned">未学習のみ</option><option value="needsReview">要復習のみ</option><option value="wrong">不正解のみ</option><option value="near">惜しいのみ</option><option value="learned">学習済みすべて</option><option value="mastered">定着済みのみ</option>
+   </select>
+   <select id="order" aria-label="出題順"><option value="normal">番号順</option><option value="shuffle">ランダム出題</option></select>
+  </div>
+ </div>
+ <section class="card">
+  <div class="meta"><span id="modeLabel">10秒チャレンジ｜日本語 → 英語</span><span class="pill" id="counter">1 / 95</span></div>
+  <div class="progress"><span id="questionProgress"></span></div>
+  <div id="questionArea" class="content">
+   <div class="pill" id="unit">基本表現</div>
+   <div class="prompt-label" id="promptLabel">次の日本語を10秒以内に英語で言いましょう</div>
+   <div class="prompt" id="prompt"></div>
+   <div class="subprompt" id="instruction">声に出して英語を作りましょう。準備ができたらスタート。</div>
+   <div id="feedback" class="feedback" aria-live="polite"></div>
+   <div id="feedbackPhrase" class="feedback-phrase" aria-live="polite"></div>
+   <div class="answer-box" id="answerBox">
+    <div class="your-answer-box" id="yourAnswerBox" aria-live="polite"><div class="your-answer-label" id="yourAnswerLabel">YOUR ANSWER / あなたの解答</div><div class="your-answer-text" id="yourAnswerText"></div></div>
+    <div class="answer-label" id="answerLabel">模範解答</div><div class="answer-en" id="answerText"></div><div class="stress-legend" id="stressLegend">黄色の単語を少し強く、黒の単語を軽く読み、英語のリズムを意識しましょう。</div>
+    <div class="voice-tools" id="voiceTools"><button class="primary" id="speak">英文を聞く</button><span class="voice-status" id="voiceStatus">音声を確認中…</span></div>
+    <div class="explanation"><b id="explanationHeading">POINT / 解説</b><div id="explanationText"></div></div>
+   </div>
+   <div class="actions hidden" id="acceptAltActions"><button class="primary" id="acceptAlt">別解として正解にする</button></div>
+   <div class="actions hidden" id="afterActions"><button class="primary" id="next">次の問題へ（Enter ↵）</button></div>
+   <div id="oralArea" class="hidden" style="width:100%">
+    <div class="timer-area hidden" id="timerArea"><div class="timer-number" id="timerNumber">10</div><div class="timer-wrap"><div class="timer-bar" id="timerBar"></div></div><div class="timer-caption">SECONDS</div></div>
+    <div class="actions" id="oralStartActions"><button class="primary" id="startOral">10秒スタート</button><button id="oralReveal">答え合わせ</button></div>
+   </div>
+   <div class="actions hidden" id="oralRateActions"><button class="primary" id="oralCorrect">言えた！</button><button id="oralNear">惜しい！</button><button id="oralRetry">まだ難しい</button></div>
+   <div id="practiceArea" class="hidden" style="width:100%">
+    <textarea id="response" rows="2" autocomplete="off" placeholder="ここに英文を入力してください。必要ならヒントを使えます。"></textarea>
+    <div class="actions"><button id="hintBtn">ヒントを見る</button><button class="primary" id="check">答え合わせ</button><button id="practiceReveal">模範解答を見る</button></div>
+    <div class="hint-box" id="hintBox"></div>
+   </div>
+   <div id="clozeArea" class="hidden cloze-area">
+    <div class="prompt-label">文法ポイントになる語句を入力しましょう</div>
+    <div class="cloze-sentence" id="clozeSentence"></div>
+    <input id="clozeResponse" type="text" autocomplete="off" placeholder="空所に入る英語を入力してください">
+    <div class="actions"><button class="primary" id="clozeCheck">答え合わせ</button><button id="clozeReveal">模範解答を見る</button></div>
+   </div>
+   <div id="grammarArea" class="hidden" style="width:100%"><div class="quiz-options" id="quizOptions"></div><div class="actions"><button id="skipQuiz">この問題をパス</button></div></div>
+  </div>
+  <div class="complete hidden" id="completeArea"><div class="pill">SESSION COMPLETE</div><h2>今日のトレーニング完了</h2><p id="completeText"></p><button class="primary" id="again">もう一度チャレンジ</button></div>
+ </section>
+ <section class="dashboard-card number-map" id="numberMapCard">
+  <div class="number-map-head"><h2 id="trackerTitle">95 SENTENCE TRACKER</h2><span class="number-count" id="learnedCount">学習済み 0 / 95</span></div>
+  <div class="number-legend" id="trackerLegend"><span><i class="legend-dot new"></i>未学習</span><span><i class="legend-dot wrong"></i>不正解</span><span><i class="legend-dot near"></i>惜しい</span><span><i class="legend-dot correct-once"></i>正解1回</span><span><i class="legend-dot mastered"></i>2回連続正解・定着</span><span>番号を押すと、その問題に移動します。</span></div>
+  <div class="number-count" id="statusSummary" aria-live="polite"></div>
+  <div class="number-grid" id="numberGrid"></div>
+ </section>
+ <div class="dashboard">
+  <section class="dashboard-card">
+   <h2>YOUR PROGRESS</h2>
+   <div class="stats"><div class="stat">TOTAL POINTS<b id="points">0</b></div><div class="stat">DAILY STREAK<b id="streak">0日</b></div><div class="stat">RANK<b id="rankShort">START</b></div><div class="stat">ACCURACY<b id="accuracy">—</b></div></div>
+   <div class="rank-box"><div><div class="rank-name" id="rankName">STARTER</div><div class="rank-desc" id="rankDesc">まずは学習を始めよう。</div></div><div style="font-size:30px" aria-hidden="true">★</div></div>
+   <div class="goal-line"><span>総合正答率</span><b id="rankPercent">—</b></div><div class="rank-meter"><span id="rankMeter" style="width:0%"></span></div><p class="rank-desc" id="rankNext">正解を積み重ねてランクアップ。</p>
+  </section>
+  <section class="dashboard-card">
+   <h2>STUDY CALENDAR</h2>
+   <div class="calendar-head"><button id="prevMonth" aria-label="前の月">‹</button><b id="monthLabel"></b><button id="nextMonth" aria-label="次の月">›</button></div>
+   <div id="calendar" class="calendar"></div><div id="calendarInfo" class="calendar-info">学習した日には黄色がつきます。</div>
+   <div class="goal"><div class="goal-line"><span>今日の目標（5問）</span><b id="todayGoal">0 / 5</b></div><div class="goalbar"><span id="todayGoalBar" style="width:0%"></span></div></div>
+  </section>
+  <section class="dashboard-card">
+   <h2>YOUR RECORD</h2>
+   <div class="mini-stats"><div class="mini"><span>解答数</span><b id="totalAttempts">0</b></div><div class="mini"><span>正解数</span><b id="totalCorrect">0</b></div><div class="mini"><span>学習日数</span><b id="studyDays">0</b></div><div class="mini"><span>最長ストリーク</span><b id="bestStreak">0日</b></div></div>
+   <p class="small" style="margin-top:12px">正答率は、自己判定した英作文と文法クイズの結果から計算します。</p>
+  </section>
+  <section class="dashboard-card">
+   <h2>VOICE SETUP</h2>
+   <p class="side-note">英文の読み上げと英語リアクションは、Google US English（以前の女性音声）に固定します。ブラウザーがこの音声を提供していない場合は、利用可能な en-US 音声に一時的に切り替わります。</p>
+   <div class="actions" style="justify-content:flex-start"><button id="toggleSound" class="primary" aria-pressed="true">効果音：ON</button><button id="previewSound">効果音を試聴</button><button id="previewReaction">英語リアクションを試聴</button><button id="refreshVoices">音声を再確認</button></div>
+   <label class="sound-key" for="feedbackStyle">リアクションセット　<select id="feedbackStyle"><option value="both">効果音＋英語リアクション（おすすめ）</option><option value="phrases">英語リアクションのみ（音声）</option><option value="sound">従来の効果音のみ</option></select></label>
+   <p class="side-note" id="feedbackStyleHelp">正解・惜しい・不正解の英語リアクションをGoogle US Englishで再生します。コンボ演出はありません。</p>
+   <div class="voice-tools" style="justify-content:flex-start;margin-top:8px"><span class="pill">VOICE：Google US English（固定）</span><label class="small">音声速度 <select id="voiceRate"><option value="0.8">0.8x</option><option value="0.9" selected>0.9x</option><option value="1">1.0x</option><option value="1.1">1.1x</option></select></label></div>
+   <div id="voiceSetupStatus" class="voice-status-block">Google US English の音声を確認しています。</div>
+   <div class="sound-key">効果音：正解＝上昇チャイム　／　惜しい＝ピン・ポン　／　不正解＝低音ブザー。英語リアクションは判定ごとにランダムで選ばれます。</div>
+  </section>
+ </div>
+</main>
+<script>
+const DATA=[{"no":1,"category":"【1】Be動詞・一般動詞・基本表現","ja":"大阪出身ですが、今は京都に住んでいます。","en":"I'm from Osaka, but I live in Kyoto now.","point":"be from（～出身）/ live in（～に住んでいる）"},{"no":2,"category":"【1】Be動詞・一般動詞・基本表現","ja":"あなたのおじいさんはどんな人ですか。","en":"What's your grandfather like?","point":"What is ～ like?（どんな人・物ですか）"},{"no":3,"category":"【1】Be動詞・一般動詞・基本表現","ja":"どんな音楽に興味がありますか。","en":"What kind of music are you interested in?","point":"be interested in（～に興味がある）"},{"no":4,"category":"【1】Be動詞・一般動詞・基本表現","ja":"私は毎朝、自転車で学校に行きます。","en":"I ride my bike to school every morning.","point":"ride one's bike to ～（自転車で～に行く）"},{"no":5,"category":"【1】Be動詞・一般動詞・基本表現","ja":"あなたは普段、何時に起きますか。","en":"What time do you usually get up?","point":"What time（何時）/ get up（起きる）"},{"no":6,"category":"【1】Be動詞・一般動詞・基本表現","ja":"私は放課後、よく友達と買い物に行きます。","en":"I often go shopping with my friends after school.","point":"go shopping（買い物に行く）"},{"no":7,"category":"【1】Be動詞・一般動詞・基本表現","ja":"私たちはお互いに英語を教え合います。","en":"We teach each other English.","point":"each other（お互いに）"},{"no":8,"category":"【1】Be動詞・一般動詞・基本表現","ja":"あなたはどのくらいの頻度であの映画を見ますか。","en":"How often do you watch that movie?","point":"How often（どのくらいの頻度で）"},{"no":9,"category":"【1】Be動詞・一般動詞・基本表現","ja":"私はその問題について何度も考えたことがあります。","en":"I've thought about that problem many times.","point":"現在完了形（経験）/ think about（～について考える）"},{"no":10,"category":"【1】Be動詞・一般動詞・基本表現","ja":"彼女は野菜を食べることに興味があります。","en":"She's interested in eating vegetables.","point":"前置詞 + 動名詞（前置詞の後ろは動詞の-ing形）"},{"no":11,"category":"【2】命令文・助動詞・依頼表現","ja":"私のスープにシイタケを加えてください。","en":"Please add some shiitake mushrooms to my soup.","point":"add A to B（AをBに加える）"},{"no":12,"category":"【2】命令文・助動詞・依頼表現","ja":"電車を降りるときは足元に気をつけてください。","en":"Please watch your step when you get off the train.","point":"watch your step（足元に注意する）/ get off（乗り物を降りる）"},{"no":13,"category":"【2】命令文・助動詞・依頼表現","ja":"あなたは逆立ちができますか。","en":"Can you do a handstand?","point":"Can you ～?（～できますか）/ do a handstand（逆立ちをする）"},{"no":14,"category":"【2】命令文・助動詞・依頼表現","ja":"私はピアノは弾けますが、ギターは弾けません。","en":"I can play the piano, but I can't play the guitar.","point":"can（～できる）/ can't（～できない）"},{"no":15,"category":"【2】命令文・助動詞・依頼表現","ja":"私は彼にもっと一生懸命勉強してほしいです。","en":"I want him to study harder.","point":"want + 人 + to do（人に～してほしい）"},{"no":16,"category":"【2】命令文・助動詞・依頼表現","ja":"先生は私たちに毎日英語を音読するように言いました。","en":"Our teacher told us to read English aloud every day.","point":"tell + 人 + to do（人に～するように言う）"},{"no":17,"category":"【2】命令文・助動詞・依頼表現","ja":"私は今ならその本を読むことができます。","en":"I can read that book now.","point":"can + 動詞の原形（～できる）"},{"no":18,"category":"【2】命令文・助動詞・依頼表現","ja":"あなたはもっと野菜を食べるべきです。","en":"You should eat more vegetables.","point":"should + 動詞の原形（～すべきだ・～したほうがよい）"},{"no":19,"category":"【2】命令文・助動詞・依頼表現","ja":"私は毎日、英語の宿題をしなければなりません。","en":"I have to do my English homework every day.","point":"have to（～しなければならない）"},{"no":20,"category":"【2】命令文・助動詞・依頼表現","ja":"明日は学校がないので、早く起きる必要はありません。","en":"You don't have to get up early tomorrow because we don't have school.","point":"don't have to（～する必要はない）※禁止ではない"},{"no":21,"category":"【2】命令文・助動詞・依頼表現","ja":"図書館では大きな声で話してはいけません。","en":"You must not talk loudly in the library.","point":"must not（～してはいけない・禁止）"},{"no":22,"category":"【2】命令文・助動詞・依頼表現","ja":"私と一緒に昼食を食べませんか。","en":"Would you like to have lunch with me?","point":"Would you like to ～?（丁寧な誘い「～しませんか」）"},{"no":23,"category":"【2】命令文・助動詞・依頼表現","ja":"あなたは毎日学校に行かなければなりませんか。","en":"Do you have to go to school every day?","point":"Do you have to ～?（～しなければなりませんか）"},{"no":24,"category":"【2】命令文・助動詞・依頼表現","ja":"それをもう一度説明していただけますか。","en":"Could you explain that one more time?","point":"Could you ～?（丁寧な依頼「～していただけますか」）"},{"no":25,"category":"【2】命令文・助動詞・依頼表現","ja":"今日の午後、図書館で一緒に勉強するのはどうですか。","en":"How about studying together at the library this afternoon?","point":"How about + 動名詞（～するのはどうですか）"},{"no":26,"category":"【3】三人称単数現在形・疑問詞・所有格","ja":"直明はロック音楽を聴くのが好きです。","en":"Naoaki likes listening to rock music.","point":"三人称単数現在形（主語が三人称単数なら動詞に-s）/ like + 動名詞（～するのが好き）"},{"no":27,"category":"【3】三人称単数現在形・疑問詞・所有格","ja":"マイクは納豆が好きですか。","en":"Does Mike like natto?","point":"Does + 主語 + 動詞の原形（三人称単数の疑問文）"},{"no":28,"category":"【3】三人称単数現在形・疑問詞・所有格","ja":"私の父は毎朝コーヒーを飲みます。","en":"My father drinks coffee every morning.","point":"三人称単数現在形（主語が三人称単数なのでdrinkに-s）"},{"no":29,"category":"【3】三人称単数現在形・疑問詞・所有格","ja":"あなたは誰の自転車を使っていますか。","en":"Whose bike are you using?","point":"Whose + 名詞（誰の～）"},{"no":30,"category":"【3】三人称単数現在形・疑問詞・所有格","ja":"あなたはどのチームを応援していますか。","en":"Which team do you support?","point":"Which + 名詞（どの～・選択肢から選ぶ）"},{"no":31,"category":"【3】三人称単数現在形・疑問詞・所有格","ja":"あなたはなぜ海に行くのですか。","en":"Why do you go to the beach?","point":"Why + 疑問文（なぜ～ですか）"},{"no":32,"category":"【3】三人称単数現在形・疑問詞・所有格","ja":"これは私が探している鍵です。","en":"This is the key I'm looking for.","point":"目的格の関係代名詞の省略（目的語のwhich / thatは省略できる）/ look for（～を探す）"},{"no":33,"category":"【3】三人称単数現在形・疑問詞・所有格","ja":"彼女は毎日30分、英語を勉強します。","en":"She spends 30 minutes studying English every day.","point":"spend + 時間 + 動名詞（～するのに時間を費やす）"},{"no":34,"category":"【3】三人称単数現在形・疑問詞・所有格","ja":"その店は駅のすぐ目の前にあります。","en":"The store is right in front of the station.","point":"in front of（～の前に）/ right（ちょうど・すぐ）"},{"no":35,"category":"【3】三人称単数現在形・疑問詞・所有格","ja":"生徒一人ひとりが自分の意見を共有します。","en":"Each student shares their own opinion.","point":"each + 単数名詞（それぞれの～）/ 動詞も三人称単数形"},{"no":36,"category":"【4】過去形・過去進行形","ja":"私は昨日、自分の部屋を掃除しました。","en":"I cleaned my room yesterday.","point":"規則動詞の過去形（動詞に-edをつける）"},{"no":37,"category":"【4】過去形・過去進行形","ja":"私は今朝、オムレツを作りました。","en":"I made an omelet this morning.","point":"make → made（不規則動詞の過去形）"},{"no":38,"category":"【4】過去形・過去進行形","ja":"あなたは昨日、目覚まし時計を止めましたか。","en":"Did you turn off your alarm yesterday?","point":"Did + 主語 + 動詞の原形（過去の疑問文）/ turn off（～を止める）"},{"no":39,"category":"【4】過去形・過去進行形","ja":"私はそのとき漫画を読んでいました。","en":"I was reading manga at the time.","point":"過去進行形（was / were + ～ing：「～していた」）"},{"no":40,"category":"【4】過去形・過去進行形","ja":"彼はそのときマスクを着けていました。","en":"He was wearing a mask at the time.","point":"過去進行形（過去のある時点での動作・状態）"},{"no":41,"category":"【4】過去形・過去進行形","ja":"私たちは昨日の午後、買い物をしていました。","en":"We were shopping yesterday afternoon.","point":"過去進行形（主語がWeなのでwere + ～ing）"},{"no":42,"category":"【4】過去形・過去進行形","ja":"私が家に着いたとき、母は夕食を作っていました。","en":"When I got home, my mother was making dinner.","point":"When + 過去形、過去進行形（～したとき、…していた）"},{"no":43,"category":"【4】過去形・過去進行形","ja":"私は数日前、彼女から手紙を受け取りました。","en":"I got a letter from her a few days ago.","point":"get A from B（BからAを受け取る）"},{"no":44,"category":"【4】過去形・過去進行形","ja":"私たちはバスを降り、駅前で友達を待ちました。","en":"We got off the bus and waited for our friends in front of the station.","point":"get off（～を降りる）/ wait for（～を待つ）"},{"no":45,"category":"【4】過去形・過去進行形","ja":"彼は宿題で忙しかったので、私たちと一緒に来られませんでした。","en":"He was busy with his homework, so he couldn't come with us.","point":"be busy with（～で忙しい）/ couldn't（～できなかった）"},{"no":46,"category":"【5】未来表現・予定・意図","ja":"ボブは今日の試合でホームランを打つでしょう。","en":"Bob will hit a home run in today's game.","point":"will + 動詞の原形（未来の予測など）"},{"no":47,"category":"【5】未来表現・予定・意図","ja":"ミカはいつか先生になるつもりです。","en":"Mika is going to become a teacher someday.","point":"be going to（～するつもりだ・～する予定だ）"},{"no":48,"category":"【5】未来表現・予定・意図","ja":"私たちは来週、京都を訪れる予定です。","en":"We're going to visit Kyoto next week.","point":"be going to + 動詞の原形（～する予定だ）"},{"no":49,"category":"【5】未来表現・予定・意図","ja":"私は今日の午後、友達と会う予定です。","en":"I'm meeting a friend this afternoon.","point":"現在進行形（すでに決まっている近い未来の予定）"},{"no":50,"category":"【5】未来表現・予定・意図","ja":"私は明日の朝早く出発するつもりです。","en":"I'm going to leave early tomorrow morning.","point":"be going to（～するつもりだ）/ leave（出発する）"},{"no":51,"category":"【5】未来表現・予定・意図","ja":"彼らはその知らせを聞いて、本当にわくわくしました。","en":"They were really excited to hear the news.","point":"be excited to do（～してわくわくする）"},{"no":52,"category":"【5】未来表現・予定・意図","ja":"私は試験に遅れないように、早く家を出ました。","en":"I left home early so I wouldn't be late for the exam.","point":"so (that) + 主語 + would（～するように・～しないように）"},{"no":53,"category":"【5】未来表現・予定・意図","ja":"夏休みには何をする予定ですか。","en":"What are you going to do over summer vacation?","point":"What are you going to do?（何をする予定ですか）"},{"no":54,"category":"【5】未来表現・予定・意図","ja":"私たちは英語を使う機会をいつも探しています。","en":"We're always looking for opportunities to use English.","point":"look for（～を探す）/ opportunity to do（～する機会）"},{"no":55,"category":"【5】未来表現・予定・意図","ja":"彼女はいつか世界中を旅したいと思っています。","en":"She wants to travel around the world someday.","point":"want to do（～したい）/ around the world（世界中を）"},{"no":56,"category":"【6】接続詞・受動態・その他の重要表現","ja":"日本は前半、ブラジルに負けていました。","en":"Japan was losing to Brazil in the first half.","point":"過去進行形（～していた）/ lose to（～に負ける）"},{"no":57,"category":"【6】接続詞・受動態・その他の重要表現","ja":"このファイルはサーバーに保存されていますか。","en":"Is this file saved on the server?","point":"受動態：be動詞 + 過去分詞（～される）"},{"no":58,"category":"【6】接続詞・受動態・その他の重要表現","ja":"ピーマンは生で食べることができます。","en":"Bell peppers can be eaten raw.","point":"can be + 過去分詞（～されることができる）"},{"no":59,"category":"【6】接続詞・受動態・その他の重要表現","ja":"ラグビーは15人の選手からなるチームによって行われます。","en":"Rugby is played by teams of 15 players.","point":"be + 過去分詞 + by（～によって…される）"},{"no":60,"category":"【6】接続詞・受動態・その他の重要表現","ja":"それはとても重要なので、もう一度説明します。","en":"I'll explain it again because it's very important.","point":"because + 文（～なので・～だから。後ろには主語 + 動詞）"},{"no":61,"category":"【6】接続詞・受動態・その他の重要表現","ja":"私はこのワークブックは面白いと思います。","en":"I think (that) this workbook is interesting.","point":"I think (that) + 文（～だと思う。thatは省略できる）"},{"no":62,"category":"【6】接続詞・受動態・その他の重要表現","ja":"彼女は私に、このワークブックは面白いと言いました。","en":"She told me that this workbook was interesting.","point":"tell + 人 + that節（人に～だと伝える）"},{"no":63,"category":"【6】接続詞・受動態・その他の重要表現","ja":"雨のため、私たちはその試合をすることができませんでした。","en":"We couldn't play the game because of the rain.","point":"because of + 名詞（～のために・～が原因で）"},{"no":64,"category":"【6】接続詞・受動態・その他の重要表現","ja":"あなたのおかげで、私はその問題を解くことができました。","en":"Thanks to you, I was able to solve the problem.","point":"thanks to（～のおかげで）/ was able to（～することができた）"},{"no":65,"category":"【6】接続詞・受動態・その他の重要表現","ja":"彼は辞書を使わずに、その文章を読むことができました。","en":"He was able to read the passage without using a dictionary.","point":"without + 動名詞（～せずに）/ was able to（～できた）"},{"no":66,"category":"【7】比較・不定詞・動名詞・その他の表現","ja":"このペンはあのペンより少し太いです。","en":"This pen is a little thicker than that one.","point":"比較級 + than（～より…）/ a little（少し）"},{"no":67,"category":"【7】比較・不定詞・動名詞・その他の表現","ja":"私はあなたより緊張しています。","en":"I'm more nervous than you are.","point":"more + 形容詞 + than（～よりもっと…）"},{"no":68,"category":"【7】比較・不定詞・動名詞・その他の表現","ja":"私は夏より秋のほうが好きです。","en":"I like autumn better than summer.","point":"like A better than B（BよりAのほうが好き）"},{"no":69,"category":"【7】比較・不定詞・動名詞・その他の表現","ja":"この歌は私と同じくらい古いです。","en":"This song is as old as I am.","point":"as + 形容詞 + as（～と同じくらい…）"},{"no":70,"category":"【7】比較・不定詞・動名詞・その他の表現","ja":"私は100歳まで生きたいです。","en":"I want to live to be 100 years old.","point":"want to do（～したい）/ live to be ～（～歳まで生きる）"},{"no":71,"category":"【7】比較・不定詞・動名詞・その他の表現","ja":"私は彼女に玉ねぎの皮をむくのを手伝ってほしいです。","en":"I want her to help me peel the onions.","point":"want + 人 + to do（人に～してほしい）/ help + 人 + 動詞の原形（人が～するのを手伝う）"},{"no":72,"category":"【7】比較・不定詞・動名詞・その他の表現","ja":"私は鍵がどこにあるか知っています。","en":"I know where the key is.","point":"間接疑問文（疑問詞の後ろは「主語 + 動詞」の語順）"},{"no":73,"category":"【7】比較・不定詞・動名詞・その他の表現","ja":"いつ出発すればよいかわかりません。","en":"I don't know when to leave.","point":"疑問詞 + to do（いつ・どこで・どうやって～すべきか）"},{"no":74,"category":"【7】比較・不定詞・動名詞・その他の表現","ja":"私は友達にノートを見せるように頼みました。","en":"I asked my friend to show me her notebook.","point":"ask + 人 + to do（人に～するように頼む）"},{"no":75,"category":"【7】比較・不定詞・動名詞・その他の表現","ja":"私は彼女に何度もそれを説明しました。","en":"I've explained it to her many times.","point":"現在完了形（経験）/ explain A to B（AをBに説明する）"},{"no":76,"category":"【8】現在完了形・現在完了進行形","ja":"私はイルカと一緒に泳いだことがあります。","en":"I've swum with dolphins.","point":"現在完了形（経験：「～したことがある」）"},{"no":77,"category":"【8】現在完了形・現在完了進行形","ja":"あなたは今までにドリアンを食べたことがありますか。","en":"Have you ever tried durian?","point":"Have you ever + 過去分詞（今までに～したことがありますか）"},{"no":78,"category":"【8】現在完了形・現在完了進行形","ja":"私はちょうどベッドから落ちたところです。","en":"I've just fallen out of bed.","point":"have just + 過去分詞（ちょうど～したところ）"},{"no":79,"category":"【8】現在完了形・現在完了進行形","ja":"私はロンドンに6日間滞在しています。","en":"I've been in London for six days.","point":"have been in + 場所（～にいる・滞在している）/ for + 期間"},{"no":80,"category":"【8】現在完了形・現在完了進行形","ja":"私は今週、毎日英語の発音を練習しています。","en":"I've been practicing my English pronunciation every day this week.","point":"現在完了進行形：have been + ～ing（ずっと～し続けている）"},{"no":81,"category":"【8】現在完了形・現在完了進行形","ja":"私はその映画を3回見たことがあります。","en":"I've seen that movie three times.","point":"現在完了形 + 回数（～を…回見たことがある）"},{"no":82,"category":"【8】現在完了形・現在完了進行形","ja":"私はまだ彼女から返事をもらっていません。","en":"I haven't heard back from her yet.","point":"haven't + 過去分詞 + yet（まだ～していない）/ hear back from（～から返事をもらう）"},{"no":83,"category":"【8】現在完了形・現在完了進行形","ja":"私は初めて海外に行って以来ずっと英語に興味があります。","en":"I've been interested in English ever since I first went abroad.","point":"have been + 形容詞（ずっと～の状態だ）/ ever since（～して以来ずっと）"},{"no":84,"category":"【8】現在完了形・現在完了進行形","ja":"これは今まで食べた中で一番おいしいカレーです。","en":"This is the best curry I've ever had.","point":"最上級 + 現在完了形（今まで食べた中で一番～）"},{"no":85,"category":"【8】現在完了形・現在完了進行形","ja":"彼らは世界で最も有名なバンドの一つです。","en":"They're one of the most famous bands in the world.","point":"one of the + 最上級 + 複数名詞（最も～なものの一つ）"},{"no":86,"category":"【9】関係代名詞・その他の重要表現","ja":"キーボードを弾いている男の子はソウタです。","en":"The boy who is playing the keyboard is Sota.","point":"主格の関係代名詞 who（人を説明する。後ろに動詞が続く）"},{"no":87,"category":"【9】関係代名詞・その他の重要表現","ja":"この日本製のお菓子は、海外の人々に人気があります。","en":"This snack, which is made in Japan, is popular with people from other countries.","point":"主格の関係代名詞 which（非制限用法：コンマで補足説明を加える）"},{"no":88,"category":"【9】関係代名詞・その他の重要表現","ja":"これは私が選んだ道です。","en":"This is the path which I chose.","point":"目的格の関係代名詞 which（物を説明する。後ろの文では目的語の働き）"},{"no":89,"category":"【9】関係代名詞・その他の重要表現","ja":"私にはとても面白い友達がいます。","en":"I have a friend who is really funny.","point":"主格の関係代名詞 who（人を説明し、後ろに動詞が続く）"},{"no":90,"category":"【9】関係代名詞・その他の重要表現","ja":"電車で京都に行くのに45分かかります。","en":"It takes 45 minutes to get to Kyoto by train.","point":"It takes + 時間 + to do（～するのに…時間がかかる）"},{"no":91,"category":"【9】関係代名詞・その他の重要表現","ja":"私が昨日買った本はとても面白かったです。","en":"The book that I bought yesterday was really interesting.","point":"目的格の関係代名詞 that（that以下で名詞を説明する）"},{"no":92,"category":"【9】関係代名詞・その他の重要表現","ja":"私たちが初めて会った場所を覚えていますか。","en":"Do you remember the place that we first met at?","point":"目的格の関係代名詞 that（前置詞を文末に置く形）"},{"no":93,"category":"【9】関係代名詞・その他の重要表現","ja":"私はテストの結果を心配していましたが、最後には合格しました。","en":"I was worried about the test results, but I passed in the end.","point":"be worried about（～を心配する）/ in the end（最後には・結局）"},{"no":94,"category":"【9】関係代名詞・その他の重要表現","ja":"私たちは毎日お互いに助け合っています。","en":"We help each other every day.","point":"help each other（お互いに助け合う）"},{"no":95,"category":"【9】関係代名詞・その他の重要表現","ja":"宿題を手伝ってくれてありがとう。","en":"Thanks for helping me with my homework.","point":"Thanks for + 動名詞（～してくれてありがとう）"}];
+const CLOZE_TARGETS={"1":"from Osaka","2":"like","3":"interested in","4":"ride my bike","5":"get up","6":"go shopping","7":"each other","8":"How often","9":"thought about","10":"eating","11":"to my soup","12":"get off","13":"do a handstand","14":"can't play","15":"want him to study","16":"told us to read","17":"can read","18":"should eat","19":"have to do","20":"don't have to get up","21":"must not talk","22":"Would you like to have","23":"Do you have to go","24":"Could you explain","25":"studying","26":"likes listening to","27":"Does","28":"drinks","29":"Whose","30":"Which","31":"Why do","32":"looking for","33":"spends 30 minutes studying","34":"in front of","35":"Each student shares","36":"cleaned","37":"made","38":"Did you turn off","39":"was reading","40":"was wearing","41":"were shopping","42":"was making","43":"got a letter from","44":"got off","45":"was busy with","46":"will hit","47":"is going to become","48":"going to visit","49":"I'm meeting","50":"going to leave","51":"excited to hear","52":"so I wouldn't be late","53":"What are you going to do","54":"looking for opportunities to use","55":"wants to travel","56":"was losing to","57":"saved","58":"can be eaten","59":"is played by","60":"because","61":"think","62":"told me that","63":"because of","64":"was able to solve","65":"without using","66":"thicker than","67":"more nervous than","68":"like autumn better than","69":"as old as","70":"live to be","71":"want her to help","72":"where the key is","73":"when to leave","74":"asked my friend to show","75":"explained it to her","76":"swum","77":"tried","78":"just fallen","79":"been in London for","80":"been practicing","81":"seen that movie three times","82":"haven't heard back","83":"been interested in English ever since","84":"the best curry I've ever had","85":"one of the most famous bands","86":"who is playing","87":"which is made in Japan","88":"which I chose","89":"who is really funny","90":"It takes 45 minutes to get to","91":"that I bought","92":"that we first met at","93":"was worried about","94":"each other","95":"Thanks for helping"};
+const QUIZ=[{"cat":"前置詞・動名詞","q":"without / by / in などの前置詞の後ろに「動詞」を置く場合、基本的にどの形にする？","opts":["動詞の原形","過去形","動名詞（-ing形）","to + 動詞の原形"],"a":2,"why":"前置詞の後ろに動詞を置く場合は動名詞（-ing形）にします。例：without using a dictionary / interested in eating vegetables。前置詞の後ろには名詞も置けます。"},{"cat":"前置詞・動名詞","q":"Thanks for の後ろに「手伝ってくれて」の意味を続けるとき、正しい形は？","opts":["help","helped","to help","helping"],"a":3,"why":"for は前置詞なので、動詞を続ける場合は -ing形にします。Thanks for helping me.（手伝ってくれてありがとう）"},{"cat":"前置詞・動名詞","q":"「辞書を使わずに読む」を表す正しい形は？","opts":["without use a dictionary","without using a dictionary","without used a dictionary","without to use a dictionary"],"a":1,"why":"without は前置詞です。後ろに動作を置く場合は using のように動名詞にします。"},{"cat":"前置詞・動名詞","q":"be interested in の in の後ろに動詞を置くときの形は？","opts":["動詞の原形","to + 動詞の原形","動名詞（-ing形）","過去分詞"],"a":2,"why":"interested in の in は前置詞です。したがって be interested in eating のように -ing形が続きます。"},{"cat":"前置詞・動名詞","q":"「図書館で一緒に勉強するのはどう？」の自然な形は？","opts":["How about study together?","How about to study together?","How about studying together?","How about studied together?"],"a":2,"why":"How about の about は前置詞なので、後ろは studying のような動名詞になります。"},{"cat":"前置詞・動名詞","q":"look forward to の to の後ろに動詞を置くときの形は？","opts":["動詞の原形","動名詞（-ing形）","過去形","to不定詞"],"a":1,"why":"look forward to の to は不定詞の to ではなく前置詞です。look forward to seeing you のように -ing形を使います。"},{"cat":"動詞の形","q":"want + 人 + ___ の形で「人に～してほしい」と言う。空所に入る形は？","opts":["動詞の原形","過去形","to + 動詞の原形","動名詞"],"a":2,"why":"want + 人 + to do で「人に～してほしい」。例：I want him to study harder."},{"cat":"動詞の形","q":"tell + 人 + ___ の形で「人に～するように言う」と言う。","opts":["to + 動詞の原形","動名詞","過去分詞","現在分詞"],"a":0,"why":"tell + 人 + to do の形です。例：Our teacher told us to read aloud."},{"cat":"動詞の形","q":"「私は友達にノートを見せるように頼みました」の自然な英文は？","opts":["I asked my friend show me her notebook.","I asked my friend to show me her notebook.","I asked my friend showing me her notebook.","I asked to my friend to show me her notebook."],"a":1,"why":"ask + 人 + to do で「人に～するように頼む」。ask の直後に人を置き、その後ろに to + 動詞の原形を続けます。"},{"cat":"動詞の形","q":"help + 人 + ___ の形で「人が～するのを手伝う」と言う。","opts":["動詞の原形（または to不定詞）","過去形のみ","動名詞のみ","過去分詞のみ"],"a":0,"why":"help + 人 + 動詞の原形、または help + 人 + to do が使えます。例：help me peel the onions。"},{"cat":"動詞の形","q":"「英語を勉強するのに30分を費やす」の形は？","opts":["spend 30 minutes study","spend 30 minutes to study","spend 30 minutes studied","spend 30 minutes studying"],"a":3,"why":"spend + 時間 + -ing で「～するのに時間を費やす」。例：spends 30 minutes studying English。"},{"cat":"動詞の形","q":"go shopping のように「～しに行く」を表す形は？","opts":["go + 動名詞","go + 過去形","go + 過去分詞","go + that節"],"a":0,"why":"go shopping / go swimming など、活動を表す go の後ろには動名詞を使います。"},{"cat":"疑問文・助動詞","q":"Does Mike ___ natto? 空所に入る形は？","opts":["likes","liked","like","liking"],"a":2,"why":"Does が三人称単数現在の形をすでに表しているため、一般動詞は原形 like にします。"},{"cat":"疑問文・助動詞","q":"Did you ___ your alarm yesterday? 空所に入る形は？","opts":["turned off","turn off","turning off","to turn off"],"a":1,"why":"Did が過去を表すため、その後ろの一般動詞は原形 turn にします。"},{"cat":"疑問文・助動詞","q":"can / should / will の直後に続く動詞の形は？","opts":["to不定詞","動名詞","過去形","動詞の原形"],"a":3,"why":"助動詞の後ろは動詞の原形です。例：can play / should eat / will hit。"},{"cat":"疑問文・助動詞","q":"「明日は早く起きる必要はない」を表すのは？","opts":["must not get up","don't have to get up","can't get up","shouldn't have to got up"],"a":1,"why":"don't have to は「～する必要はない」。義務がないという意味で、禁止ではありません。"},{"cat":"疑問文・助動詞","q":"「図書館で大声で話してはいけない」を表すのは？","opts":["don't have to talk loudly","must not talk loudly","could not to talk loudly","should have talk loudly"],"a":1,"why":"must not は「～してはいけない」という禁止です。don't have to（～する必要はない）とは意味が異なります。"},{"cat":"疑問文・助動詞","q":"丁寧に「昼食を食べませんか」と誘う形は？","opts":["Would you like to have lunch?","Do you like have lunch?","Would you like having lunch?","Are you like to have lunch?"],"a":0,"why":"Would you like to + 動詞の原形? は丁寧な誘い・申し出です。"},{"cat":"接続詞・語順","q":"because の後ろに続くものは？","opts":["名詞だけ","動名詞だけ","主語 + 動詞を含む文","前置詞だけ"],"a":2,"why":"because は接続詞なので、後ろに主語 + 動詞を含む文が続きます。例：because it was important。"},{"cat":"接続詞・語順","q":"because of の後ろに続くものは？","opts":["主語 + 動詞の文","名詞（名詞句）","動詞の原形","疑問文"],"a":1,"why":"because of は前置詞句なので、後ろには名詞・名詞句が続きます。例：because of the rain。"},{"cat":"受動態","q":"「～される」を表す基本的な受動態の形は？","opts":["be動詞 + 過去分詞","be動詞 + 動名詞","have + 動詞の原形","do + 過去分詞"],"a":0,"why":"受動態は be動詞 + 過去分詞で作ります。例：The file is saved. / Rugby is played."},{"cat":"受動態","q":"「食べることができる」を受動態で表す形は？","opts":["can eat","can be eaten","can been eaten","can be eating"],"a":1,"why":"助動詞 + be + 過去分詞で「～されることができる」。can be eaten が正しい形です。"},{"cat":"時制","q":"過去のある時点で「～していた」を表す形は？","opts":["have + 過去分詞","will + 動詞","was / were + 動詞-ing","had + 名詞"],"a":2,"why":"過去進行形は was / were + -ing です。例：I was reading manga at the time."},{"cat":"時制","q":"「家に着いたとき、母は夕食を作っていた」のように、背景の動作を表す形は？","opts":["When + 過去形, 主節は過去進行形","When + 現在形, 主節は現在完了","When + will, 主節は過去形","When + 過去完了, 主節は現在形"],"a":0,"why":"ある出来事（When I got home）を過去形、進行中だった背景（my mother was making dinner）を過去進行形で表せます。"},{"cat":"時制","q":"すでに決まっている近い未来の予定を表すのに使える形は？","opts":["現在進行形","過去進行形だけ","現在完了形だけ","受動態だけ"],"a":0,"why":"現在進行形は、近い未来の確定した予定にも使えます。例：I’m meeting a friend this afternoon."},{"cat":"時制","q":"be going to の後ろに続く形は？","opts":["動名詞","動詞の原形","過去形","過去分詞"],"a":1,"why":"be going to + 動詞の原形で、予定・意図・予測を表します。"},{"cat":"時制","q":"「その知らせを聞いてわくわくした」の excited の後ろに続く形は？","opts":["to + 動詞の原形","動詞の過去形","動名詞だけ","主語 + 動詞の疑問文"],"a":0,"why":"be excited to do で「～してわくわくする」。to hear the news の形です。"},{"cat":"比較","q":"「この歌は私と同じくらい古い」の形は？","opts":["as old than I am","more old as I am","as old as I am","oldest as I am"],"a":2,"why":"as + 形容詞の原級 + as で「～と同じくらい…」。"},{"cat":"比較","q":"「夏より秋のほうが好き」の形は？","opts":["like autumn more summer","like autumn better than summer","like better autumn summer than","like autumn as better summer"],"a":1,"why":"like A better than B で「BよりAのほうが好き」。"},{"cat":"比較","q":"「世界で最も有名なバンドの一つ」の形は？","opts":["one of the most famous band","one of most famous bands","one of the most famous bands","one of the famousest bands"],"a":2,"why":"one of the + 最上級 + 複数名詞。one of の後ろは複数名詞 bands です。"},{"cat":"間接疑問文","q":"I know where ___ のような間接疑問文で正しい語順は？","opts":["is the key","the key is","does the key be","the key does is"],"a":1,"why":"間接疑問文は疑問詞の後ろを「主語 + 動詞」の語順にします。例：I know where the key is."},{"cat":"間接疑問文","q":"「いつ出発すればよいかわからない」のように、疑問詞の後ろに続く形は？","opts":["疑問詞 + to + 動詞の原形","疑問詞 + 過去形","疑問詞 + 動詞-ingだけ","疑問詞 + 助動詞 + 主語"],"a":0,"why":"疑問詞 + to do で「いつ・どこで・どうやって～すべきか」を表します。例：when to leave。"},{"cat":"現在完了","q":"「～したことがある」という経験を表す基本形は？","opts":["過去形だけ","have / has + 過去分詞","be + 動詞-ing","will + 動詞の原形"],"a":1,"why":"現在完了形 have / has + 過去分詞は経験・継続・完了などを表します。経験の例：I’ve swum with dolphins."},{"cat":"現在完了","q":"Have you ever ___ durian? 空所に入る形は？","opts":["try","tried","trying","to try"],"a":1,"why":"Have you ever + 過去分詞? で「今までに～したことがありますか」。try の過去分詞は tried です。"},{"cat":"現在完了","q":"「ちょうど～したところだ」を表す語と形の組み合わせは？","opts":["yet + 過去形","ever + 動名詞","just + have / has + 過去分詞","already + to不定詞"],"a":2,"why":"have / has just + 過去分詞で「ちょうど～したところ」。例：I’ve just fallen out of bed."},{"cat":"現在完了","q":"現在完了形で for six days の for が表すものは？","opts":["開始した時点","期間","理由","回数"],"a":1,"why":"for は「～の間」という期間を表します。since は「～以来」という開始時点を表します。"},{"cat":"現在完了","q":"現在完了形で「初めて海外に行って以来ずっと」を表すのに使うのは？","opts":["ever since + 過去の出来事","for + 場所","yet + 肯定文","ago + 現在完了形"],"a":0,"why":"ever since は「～して以来ずっと」。後ろに過去の出来事を表す節などが続きます。"},{"cat":"現在完了","q":"「今週ずっと発音を練習している」のように動作の継続を強調する形は？","opts":["have / has been + 動詞-ing","have / has + 名詞","was / were + 過去分詞","will have + 動詞の原形"],"a":0,"why":"現在完了進行形 have / has been + -ing は、過去から現在まで続く動作を表します。"},{"cat":"現在完了","q":"否定文で「まだ～していない」を表す yet の位置は？","opts":["文頭だけ","主語の直後","文末","動詞の直前だけ"],"a":2,"why":"現在完了の否定文では yet を文末に置くのが基本です。例：I haven’t heard back from her yet."},{"cat":"関係詞","q":"関係代名詞 who / which の後ろの節で、関係代名詞が主語の働きをするときの形は？","opts":["who / which + 動詞","who / which + 主語 + 動詞","who / which + 前置詞だけ","who / which + to不定詞だけ"],"a":0,"why":"主格の関係代名詞は後ろの節の主語になるため、who / which の後ろに動詞が続きます。例：the boy who is playing the keyboard。"},{"cat":"関係詞","q":"目的格の関係代名詞を省略できるのは、どのような場合？","opts":["関係代名詞が主語のとき","関係代名詞が目的語のとき","前置詞の直後に置くとき","コンマの直後のとき"],"a":1,"why":"目的格の関係代名詞は省略できます。例：the key (that) I’m looking for。主格は通常省略できません。"},{"cat":"関係詞","q":"関係副詞 where の後ろに続く節の基本的な特徴は？","opts":["主語や目的語が欠けた不完全な文","主語・目的語などがそろった文","必ず疑問文","必ず受動態"],"a":1,"why":"where は場所を表す副詞の働きをします。後ろは基本的に主語・動詞・必要な目的語などがそろった文です。"},{"cat":"関係詞","q":"時を表す先行詞 the day を説明する関係副詞は？","opts":["where","why","when","whose"],"a":2,"why":"when は時を表します。the day when we first met のように使います。"},{"cat":"関係詞","q":"理由を表す先行詞 reason を説明する関係副詞は？","opts":["why","where","when","who"],"a":0,"why":"why は理由を表し、the reason why ... の形で使います。for which と言い換えられることもあります。"},{"cat":"関係詞","q":"前置詞を関係代名詞の前に出す形で、人を表すのは？","opts":["前置詞 + that","前置詞 + whom","前置詞 + who（主格）","前置詞 + what"],"a":1,"why":"人には前置詞 + whom、物・事には前置詞 + which を使います。この位置に that は置けません。"},{"cat":"関係詞","q":"非制限用法の関係詞節を表すとき、通常使う句読点は？","opts":["セミコロンで必ず囲む","コンマで区切る","引用符で囲む","句読点は使えない"],"a":1,"why":"非制限用法は補足説明を加える用法で、関係詞節の前にコンマを置きます。例：This snack, which is made in Japan, ..."},{"cat":"関係詞","q":"「～の」という所有・所属を表す関係詞の形は？","opts":["who + 動詞","whose + 名詞","which + 前置詞","what + 名詞"],"a":1,"why":"whose + 名詞で「その人／物の～」を表します。人だけでなく物や国にも使えます。"},{"cat":"主語と動詞","q":"Each student ___ their own opinion. 空所に入る形は？","opts":["share","shares","sharing","have shared"],"a":1,"why":"each + 単数名詞は文法上、単数扱いです。現在形の動詞には -s がつきます。"},{"cat":"文型・表現","q":"「AをBに加える」を表す語順は？","opts":["add A with B","add A to B","add A for B","add A at B"],"a":1,"why":"add A to B で「AをBに加える」。例：add some mushrooms to my soup。"},{"cat":"文型・表現","q":"explain を使って「その問題を彼女に説明する」と言う正しい形は？","opts":["explain her the problem","explain the problem to her","explain to the problem her","explain the problem for her"],"a":1,"why":"explain A to B（AをBに説明する）の語順です。explain は通常 explain 人 A の形にはしません。"},{"cat":"文型・表現","q":"「～するのに45分かかる」を表す文の始め方は？","opts":["There takes 45 minutes","It takes 45 minutes","It has 45 minutes to","This spends 45 minutes"],"a":1,"why":"It takes + 時間 + to do で「～するのに…時間がかかる」。"},{"cat":"文型・表現","q":"「～のおかげで」を表す thanks to の後ろに続くものは？","opts":["名詞・名詞句","主語 + 動詞の文だけ","動詞の原形だけ","疑問詞 + to不定詞"],"a":0,"why":"thanks to は前置詞句なので、後ろには名詞・名詞句が続きます。例：Thanks to you。"},{"cat":"文型・表現","q":"「宿題で忙しい」を表す正しい形は？","opts":["busy for my homework","busy with my homework","busy at my homework","busy by my homework"],"a":1,"why":"be busy with ～ で「～で忙しい」。with の後ろに名詞を置きます。"}];
+QUIZ.forEach((q,i)=>{q.qid=i+1});
+
+const STORE='moment_english_95_v1';
+const $=id=>document.getElementById(id);
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const defaultState=()=>({points:0,totalAttempts:0,totalCorrect:0,studyDays:{},itemStats:{},quizStats:{},bestStreak:0,voiceURI:'',voiceGender:'google-us-female',lastMode:'oral',soundEnabled:true,feedbackStyle:'both'});
+let state=loadState();
+function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE)||'{}');const v={...defaultState(),...raw};v.itemStats=v.itemStats||{};v.quizStats=v.quizStats||{};v.voiceGender='google-us-female';if(v.dataRevision!=='74-ask-to-v1'){delete v.itemStats['74'];v.dataRevision='74-ask-to-v1'}if(raw.reactionPrefsUpdated!==true&&v.feedbackStyle==='sound')v.feedbackStyle='both';v.reactionPrefsUpdated=true;return v}catch(e){return defaultState()}}
+function saveState(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+let mode='oral',pool=[],index=0,current=null,answered=false,recorded=false,seconds=10,timerId=null,monthCursor=new Date(),selectedDate=todayKey(),voices=[],selectedVoice=null,timerEnd=0;
+function norm(s){return (s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']/g,' ').replace(/\s+/g,' ').trim()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let feedbackAudioContext=null;
+function playFeedbackSound(result){
+ if(!state.soundEnabled)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+  if(!feedbackAudioContext)feedbackAudioContext=new AudioCtx();
+  const ctx=feedbackAudioContext;
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  const start=ctx.currentTime+.025;
+  const playTone=(freq,at,duration,wave='sine',volume=.065,slide=null)=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type=wave;osc.frequency.setValueAtTime(freq,start+at);
+   if(slide)osc.frequency.exponentialRampToValueAtTime(slide,start+at+duration);
+   gain.gain.setValueAtTime(.0001,start+at);
+   gain.gain.exponentialRampToValueAtTime(volume,start+at+.018);
+   gain.gain.setValueAtTime(volume*.72,start+at+Math.max(.035,duration*.42));
+   gain.gain.exponentialRampToValueAtTime(.0001,start+at+duration);
+   osc.connect(gain);gain.connect(ctx.destination);osc.start(start+at);osc.stop(start+at+duration+.03);
+  };
+  if(result==='correct'){
+   // 正解：明るく上昇する3音ファンファーレ
+   [[784,.00],[988,.17],[1175,.34]].forEach(([f,t])=>{playTone(f,t,.24,'sine',.075);playTone(f*2,t,.19,'sine',.018)});
+  }else if(result==='near'){
+   // 惜しい：中音の「ピン・ポン」2音。正解音とはリズムと音程を変える
+   playTone(659,.00,.20,'sine',.06);playTone(587,.24,.24,'sine',.06);
+  }else{
+   // 不正解：低めの短いブザーを2回。怖くなりすぎない音量
+   playTone(196,.00,.22,'square',.035,165);playTone(165,.29,.24,'square',.035,145);
+  }
+ }catch(e){}
+}
+function updateSoundButton(){const b=$('toggleSound');if(!b)return;b.textContent=state.soundEnabled?'効果音：ON':'効果音：OFF';b.classList.toggle('primary',!!state.soundEnabled);b.setAttribute('aria-pressed',String(!!state.soundEnabled))}
+function toggleSound(){state.soundEnabled=!state.soundEnabled;saveState();updateSoundButton()}
+function previewSound(){if(!state.soundEnabled){$('voiceSetupStatus').textContent='効果音をONにすると試聴できます。';return}playFeedbackSound('correct');setTimeout(()=>playFeedbackSound('near'),720);setTimeout(()=>playFeedbackSound('wrong'),1440);}
+const REACTION_PHRASES={
+ correct:['Nailed it!','Awesome!','Bingo!','Way to go!'],
+ near:['Nice try!','Almost there!','So close!'],
+ wrong:['Oops, try again!','Give it another shot!','Shake it off!']
+};
+function chooseReaction(list){return list[Math.floor(Math.random()*list.length)]}
+function speakReaction(text,result='correct'){
+ if(!('speechSynthesis'in window)||!selectedVoice)return;
+ try{
+  speechSynthesis.cancel();
+  const profiles={
+   'Nailed it!':{rate:1.06,pitch:1.12},'Awesome!':{rate:1.04,pitch:1.18},'Bingo!':{rate:1.10,pitch:1.16},'Way to go!':{rate:1.02,pitch:1.13},
+   'Nice try!':{rate:.99,pitch:1.05},'Almost there!':{rate:.94,pitch:1.03},'So close!':{rate:1.01,pitch:1.08},
+   'Oops, try again!':{rate:.96,pitch:.97},'Give it another shot!':{rate:.99,pitch:1.02},'Shake it off!':{rate:1.04,pitch:1.10}
+  };
+  const p=profiles[text]||({correct:{rate:1.04,pitch:1.12},near:{rate:.97,pitch:1.04},wrong:{rate:.98,pitch:1.0}}[result]||{rate:1,pitch:1});
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=p.rate;u.pitch=p.pitch;u.volume=1;
+  if(selectedVoice)u.voice=selectedVoice;
+  setTimeout(()=>speechSynthesis.speak(u),state.feedbackStyle==='both'?560:80);
+ }catch(e){}
+}
+function handleResultFeedback(result){
+ const style=state.feedbackStyle||'both';
+ if(style==='both'||style==='phrases'){
+  const phrase=chooseReaction(REACTION_PHRASES[result]);
+  $('feedbackPhrase').textContent=phrase;
+  $('feedbackPhrase').classList.remove('show');
+  void $('feedbackPhrase').offsetWidth;
+  $('feedbackPhrase').classList.add('show');
+  speakReaction(phrase,result);
+ }else{
+  $('feedbackPhrase').textContent='';
+  $('feedbackPhrase').classList.remove('show');
+ }
+ if(style!=='phrases')playFeedbackSound(result);
+ saveState();
+}
+function updateFeedbackStyle(){
+ const sel=$('feedbackStyle');if(!sel)return;sel.value=state.feedbackStyle||'both';
+ const help=$('feedbackStyleHelp');
+ if(help){help.textContent=sel.value==='sound'?'従来の効果音のみを再生します。':sel.value==='both'?'正解・惜しい・不正解の英語リアクションをGoogle US Englishで読み上げ、効果音も再生します。':'正解・惜しい・不正解の英語リアクションをGoogle US Englishで読み上げます。'}
+}
+function getStreak(){const cursor=parseDate(todayKey());if(!state.studyDays[todayKey()]?.study){cursor.setDate(cursor.getDate()-1);if(!state.studyDays[dateKey(cursor)]?.study)return 0}let count=0;while(state.studyDays[dateKey(cursor)]?.study){count++;cursor.setDate(cursor.getDate()-1)}return count}
+function updateBestStreak(){state.bestStreak=Math.max(state.bestStreak||0,getStreak())}
+function dayRecord(){const k=todayKey();if(!state.studyDays[k])state.studyDays[k]={study:0,attempts:0,correct:0,oral:0,practice:0,cloze:0,grammar:0};const r=state.studyDays[k];r.oral??=0;r.practice??=0;r.cloze??=0;r.grammar??=0;return r}
+function recordStudy(attempted=false,correct=false,outcome=null){
+ if(recorded)return;recorded=true;
+ const d=dayRecord();d.study++;
+ if(mode==='oral')d.oral++;else if(mode==='practice')d.practice++;else if(mode==='cloze')d.cloze++;else d.grammar++;
+ const resolved=outcome||(correct?'correct':(attempted?'wrong':'viewed'));
+ if(mode==='grammar'&&current?.qid){
+  state.quizStats=state.quizStats||{};const k=String(current.qid),rec=state.quizStats[k]||{seen:0,attempts:0,correct:0,wrong:0,near:0,successStreak:0};
+  rec.seen=(rec.seen||0)+1;rec.lastStudied=todayKey();
+  if(attempted){rec.attempts=(rec.attempts||0)+1;rec.lastOutcome=resolved;if(resolved==='correct'){rec.correct=(rec.correct||0)+1;rec.successStreak=(rec.successStreak||0)+1}else{if(resolved==='near')rec.near=(rec.near||0)+1;else rec.wrong=(rec.wrong||0)+1;rec.successStreak=0}}
+  state.quizStats[k]=rec;
+ }else if(mode!=='grammar'&&current?.no){
+  state.itemStats=state.itemStats||{};const k=String(current.no),item=state.itemStats[k]||{seen:0,attempts:0,correct:0};
+  item.modes=item.modes||{};const mr=item.modes[mode]||{seen:0,attempts:0,correct:0,wrong:0,near:0,successStreak:0};
+  item.seen=(item.seen||0)+1;item.lastStudied=todayKey();mr.seen=(mr.seen||0)+1;mr.lastStudied=todayKey();
+  if(attempted){item.attempts=(item.attempts||0)+1;mr.attempts=(mr.attempts||0)+1;mr.lastOutcome=resolved;if(resolved==='correct'){item.correct=(item.correct||0)+1;mr.correct=(mr.correct||0)+1;mr.successStreak=(mr.successStreak||0)+1}else{if(resolved==='near'){mr.near=(mr.near||0)+1;item.near=(item.near||0)+1}else{mr.wrong=(mr.wrong||0)+1;item.wrong=(item.wrong||0)+1}mr.successStreak=0}}
+  item.modes[mode]=mr;state.itemStats[k]=item;
+ }
+ if(attempted){d.attempts++;state.totalAttempts++;if(correct){d.correct++;state.totalCorrect++}}
+ updateBestStreak();saveState();renderStats();renderCalendar();renderNumberGrid();
+}
+function accuracy(){return state.totalAttempts?Math.round(state.totalCorrect/state.totalAttempts*100):0}
+function rankInfo(){const a=accuracy(),n=state.totalAttempts;if(n>=60&&a>=95)return {name:'MASTER',short:'MASTER',desc:'60問以上・正答率95%以上。95文マスター級！',next:100,need:60};if(n>=40&&a>=85)return {name:'PLATINUM',short:'PLAT',desc:'40問以上・正答率85%以上。安定した実力！',next:95,need:60};if(n>=20&&a>=75)return {name:'GOLD',short:'GOLD',desc:'20問以上・正答率75%以上。かなり定着！',next:85,need:40};if(n>=10&&a>=60)return {name:'SILVER',short:'SILVER',desc:'10問以上・正答率60%以上。基礎が定着中！',next:75,need:20};if(n>=5)return {name:'BRONZE',short:'BRONZE',desc:'まずは5問クリア。正答率を上げよう。',next:60,need:10};return {name:'STARTER',short:'START',desc:'まずは5問チャレンジしてランク判定！',next:60,need:5}}
+function renderStats(){const streak=getStreak(),a=accuracy(),r=rankInfo();$('points').textContent=state.points;$('streak').textContent=streak+'日';$('rankShort').textContent=r.short;$('accuracy').textContent=state.totalAttempts?a+'%':'—';$('rankName').textContent=r.name;$('rankDesc').textContent=r.desc;$('rankPercent').textContent=state.totalAttempts?a+'%':'—';$('rankMeter').style.width=a+'%';$('rankNext').textContent=r.name==='MASTER'?'最高ランクを維持しよう。':`次の判定まで：解答 ${Math.max(0,r.need-state.totalAttempts)} 問・正答率 ${r.next}% が目安。`;$('totalAttempts').textContent=state.totalAttempts;$('totalCorrect').textContent=state.totalCorrect;$('studyDays').textContent=Object.values(state.studyDays).filter(x=>x?.study>0).length;$('bestStreak').textContent=(state.bestStreak||0)+'日';const today=state.studyDays[todayKey()]?.study||0;$('todayGoal').textContent=Math.min(today,5)+' / 5';$('todayGoalBar').style.width=Math.min(100,today/5*100)+'%'}
+function buildCategories(){const sel=$('category'),previous=sel.value||'all';sel.innerHTML='';const all=document.createElement('option');all.value='all';all.textContent='全範囲';sel.append(all);const arr=(mode==='grammar')?QUIZ:DATA;const key=mode==='grammar'?'cat':'category';[...new Set(arr.map(x=>x[key]))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.append(o)});sel.value=[...sel.options].some(o=>o.value===previous)?previous:'all'}
+function getQuestionRecord(q){
+ if(mode==='grammar')return state.quizStats?.[String(q.qid)]||null;
+ const base=state.itemStats?.[String(q.no)];if(!base)return null;
+ const specific=base.modes?.[mode];if(specific)return specific;
+ // 新版の履歴がある場合、まだこのモードで解いていない問題は未学習として扱う。
+ if(base.modes)return null;
+ // 旧バージョンで保存された学習履歴は「過去の学習」として保持する。
+ if((base.seen||0)>0)return {seen:base.seen,attempts:base.attempts||0,correct:base.correct||0,lastOutcome:null,legacy:true,successStreak:0};
+ return null;
+}
+function questionStatus(rec){
+ if(!rec||!(rec.seen||0))return 'unlearned';
+ if(rec.lastOutcome==='wrong')return 'wrong';
+ if(rec.lastOutcome==='near')return 'near';
+ if((rec.successStreak||0)>=2)return 'mastered';
+ if(rec.lastOutcome==='correct')return 'correct-once';
+ return 'viewed';
+}
+function matchesQuestionFilter(rec,filter){
+ const seen=!!(rec&&rec.seen>0),status=questionStatus(rec);
+ if(filter==='unlearned')return !seen;
+ if(filter==='learned')return seen;
+ if(filter==='needsReview')return seen&&status!=='mastered';
+ if(filter==='wrong')return status==='wrong';
+ if(filter==='near')return status==='near';
+ if(filter==='mastered')return status==='mastered';
+ return true;
+}
+function renderNumberGrid(){
+ const card=$('numberMapCard'),grid=$('numberGrid');if(!card||!grid)return;
+ card.classList.remove('hidden');
+ const filter=$('numberFilter')?.value||'all';grid.innerHTML='';
+ const arr=mode==='grammar'?QUIZ:DATA;const total=arr.length;let visible=0;
+ let counts={unlearned:0,wrong:0,near:0,'correct-once':0,mastered:0,viewed:0,learned:0};
+ arr.forEach(q=>{const rec=getQuestionRecord(q),status=questionStatus(rec);counts[status]=(counts[status]||0)+1;if(rec?.seen)counts.learned++;});
+ const label=mode==='grammar'?'GRAMMAR QUIZ TRACKER':`${mode==='oral'?'10秒スピーキング':mode==='practice'?'瞬間英作文':'空所補充'} TRACKER`;
+ $('trackerTitle').textContent=label;$('learnedCount').textContent=`学習済み ${counts.learned} / ${total}`;
+ $('trackerLegend').innerHTML='<span><i class="legend-dot new"></i>未学習</span><span><i class="legend-dot wrong"></i>不正解</span><span><i class="legend-dot near"></i>惜しい</span><span><i class="legend-dot correct-once"></i>正解1回</span><span><i class="legend-dot mastered"></i>2回連続正解・定着</span><span><i class="legend-dot viewed"></i>解答確認のみ／旧記録</span><span>番号を押すと、その問題に移動します。</span>';
+ $('statusSummary').textContent=`要復習 ${counts.wrong+counts.near+counts['correct-once']+counts.viewed}｜不正解 ${counts.wrong}｜惜しい ${counts.near}｜定着 ${counts.mastered}`;
+ arr.forEach(q=>{
+  const rec=getQuestionRecord(q);if(!matchesQuestionFilter(rec,filter))return;visible++;
+  const status=questionStatus(rec),id=mode==='grammar'?q.qid:q.no;const b=document.createElement('button');b.type='button';b.className=`number-btn ${status}`+(current&&(mode==='grammar'?current.qid===id:current.no===id)?' current':'');
+  b.textContent=id;b.title=`${mode==='grammar'?'文法クイズ':'No.'+id}｜${({unlearned:'未学習',wrong:'不正解・要復習',near:'惜しい・要復習','correct-once':'正解1回・もう一度確認',mastered:'2回連続正解・定着',viewed:'解答確認のみ／過去記録'})[status]}`;
+  b.setAttribute('aria-label',`${mode==='grammar'?'文法クイズ':'問題'}${id}、${b.title}`);b.addEventListener('click',()=>selectNumber(id));grid.append(b);
+ });
+ if(!visible)grid.textContent='この条件に該当する問題はありません。';
+}
+function selectNumber(id){
+ $('category').value='all';$('order').value='normal';
+ if(!matchesQuestionFilter(mode==='grammar'?state.quizStats?.[String(id)]:getQuestionRecord(DATA.find(q=>q.no===id)||{}),$('numberFilter').value))$('numberFilter').value='all';
+ buildPool();const found=pool.findIndex(q=>mode==='grammar'?q.qid===id:q.no===id);
+ if(found>=0){index=found;renderQuestion();$('questionArea').scrollIntoView({behavior:'smooth',block:'start'})}
+}
+function buildPool(){
+ clearTimer();answered=false;recorded=false;$('completeArea').classList.add('hidden');$('questionArea').classList.remove('hidden');buildCategories();
+ const cat=$('category').value,arr=mode==='grammar'?QUIZ:DATA,key=mode==='grammar'?'cat':'category',filter=$('numberFilter').value;
+ pool=arr.filter(x=>(cat==='all'||x[key]===cat)&&matchesQuestionFilter(getQuestionRecord(x),filter));
+ if($('order').value==='shuffle')pool=pool.slice().sort(()=>Math.random()-.5);index=0;renderNumberGrid();
+ if(!pool.length){clearTimer();$('questionArea').classList.add('hidden');$('completeArea').classList.remove('hidden');$('completeText').textContent=filter==='needsReview'?'要復習の問題はありません。すべて定着済みです。':filter==='wrong'?'不正解の問題はありません。':'該当する問題がありません。出題範囲または学習状況の絞り込みを変更してください。';return}
+ renderQuestion();
+}
+function setMode(m){clearTimer();mode=m;state.lastMode=m;saveState();$('modeOral').classList.toggle('active',m==='oral');$('modePractice').classList.toggle('active',m==='practice');$('modeCloze').classList.toggle('active',m==='cloze');$('modeGrammar').classList.toggle('active',m==='grammar');$('oralArea').classList.toggle('hidden',m!=='oral');$('practiceArea').classList.toggle('hidden',m!=='practice');$('clozeArea').classList.toggle('hidden',m!=='cloze');$('grammarArea').classList.toggle('hidden',m!=='grammar');$('numberFilter').classList.remove('hidden');$('modeLabel').textContent=m==='oral'?'10秒チャレンジ｜日本語 → 英語':m==='practice'?'瞬間英作文｜タイマーなし':m==='cloze'?'文法ポイント｜空所補充':'文法重要ポイント｜4択クイズ';$('promptLabel').textContent=m==='oral'?'次の日本語を10秒以内に英語で言いましょう':m==='practice'?'次の日本語を英語にしましょう':m==='cloze'?'英文の空所に文法ポイントを入れましょう':'文法ルールを選びましょう';$('instruction').textContent=m==='oral'?'10秒スタート後も「答え合わせ」またはEnterですぐに解答を確認できます。自己評価後はEnterで次へ。':m==='practice'?'英文を入力してEnterで答え合わせ。もう一度Enterで次の問題へ（Shift+Enterで改行）。':m==='cloze'?'空所を入力してEnterで答え合わせ。もう一度Enterで次の問題へ。':'選択肢をクリック、または1〜4キーで回答。Enterで次の問題へ。';buildPool()}
+function clearTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+function updateTimer(){const left=Math.max(0,(timerEnd-Date.now())/1000);seconds=left;$('timerNumber').textContent=Math.ceil(left);$('timerBar').style.width=(left/10*100)+'%';if(left<=3)$('timerBar').style.background='#e4b400';else $('timerBar').style.background='var(--yellow)'}
+function startTimer(){if(mode!=='oral'||answered||timerId)return;$('startOral').classList.add('hidden');$('timerArea').classList.remove('hidden');$('oralStartActions').classList.remove('hidden');$('oralReveal').classList.remove('hidden');timerEnd=Date.now()+10000;updateTimer();timerId=setInterval(()=>{updateTimer();if(Date.now()>=timerEnd){clearTimer();showOralAnswer(true)}},60);requestAnimationFrame(()=>{try{$('oralReveal').focus({preventScroll:true})}catch(_){$('oralReveal').focus()}})}
+function makeClozeHtml(q){const target=CLOZE_TARGETS[q.no]||'';const lower=q.en.toLowerCase(),idx=lower.indexOf(target.toLowerCase());if(!target||idx<0)return escapeHtml(q.en);const before=q.en.slice(0,idx),after=q.en.slice(idx+target.length);return `${escapeHtml(before)}<span class="cloze-gap">＿＿＿＿＿＿</span>${escapeHtml(after)}`}
+function highlightStress(sentence){const weak=new Set(['i','i\'m','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','a','an','the','to','of','in','on','at','for','from','with','about','by','as','and','or','but','is','am','are','was','were','be','been','being','do','does','did','can','could','will','would','shall','should','may','might','must','have','has','had','that','this','these','those','who','whom','which','whose','where','when','why','how','i\'ve','we\'re','they\'re','you\'re','he\'s','she\'s','it\'s']);return String(sentence).split(/(\s+)/).map(part=>{if(!part.trim())return part;const m=part.match(/^([^A-Za-z0-9']*)([A-Za-z][A-Za-z']*)([^A-Za-z0-9']*)$/);if(!m)return escapeHtml(part);const word=m[2].toLowerCase(),safe=escapeHtml(m[2]);return `${escapeHtml(m[1])}${weak.has(word)?safe:`<span class="stress-word">${safe}</span>`}${escapeHtml(m[3])}`}).join('')}
+function clearYourAnswer(){
+ const box=$('yourAnswerBox');if(!box)return;
+ box.className='your-answer-box';$('yourAnswerText').textContent='';$('yourAnswerLabel').textContent='YOUR ANSWER / あなたの解答';
+}
+function showYourAnswer(value,outcome='wrong',label='YOUR ANSWER / あなたの解答'){
+ const box=$('yourAnswerBox');if(!box)return;
+ const text=String(value??'').trim();
+ if(!text){clearYourAnswer();return;}
+ box.className='your-answer-box show'+(outcome==='near'?' near':outcome==='accepted'?' accepted':outcome==='note'?' note':'');
+ $('yourAnswerLabel').textContent=label;
+ $('yourAnswerText').textContent=text;
+}
+function saveLastResponse(value,outcome){
+ const text=String(value??'').trim();if(!text||!current)return;
+ if(mode==='grammar'){
+  state.quizStats=state.quizStats||{};
+  const rec=state.quizStats[String(current.qid)]||(state.quizStats[String(current.qid)]={seen:0,attempts:0,correct:0,wrong:0,near:0,successStreak:0});
+  rec.lastResponse=text;rec.lastResponseOutcome=outcome;rec.lastResponseDate=todayKey();
+ }else if(current.no){
+  state.itemStats=state.itemStats||{};
+  const item=state.itemStats[String(current.no)]||(state.itemStats[String(current.no)]={seen:0,attempts:0,correct:0,modes:{}});
+  item.modes=item.modes||{};
+  const rec=item.modes[mode]||(item.modes[mode]={seen:0,attempts:0,correct:0,wrong:0,near:0,successStreak:0});
+  rec.lastResponse=text;rec.lastResponseOutcome=outcome;rec.lastResponseDate=todayKey();
+ }
+ saveState();
+}
+
+function renderQuestion(){clearTimer();answered=false;recorded=false;$('practiceArea').classList.toggle('hidden',mode!=='practice');$('clozeArea').classList.toggle('hidden',mode!=='cloze');$('grammarArea').classList.toggle('hidden',mode!=='grammar');$('oralArea').classList.toggle('hidden',mode!=='oral');$('feedback').className='feedback';$('feedback').textContent='';$('feedbackPhrase').textContent='';$('feedbackPhrase').classList.remove('show');$('acceptAltActions').classList.add('hidden');$('answerBox').classList.remove('show');clearYourAnswer();$('afterActions').classList.add('hidden');$('oralRateActions').classList.add('hidden');$('oralStartActions').classList.toggle('hidden',mode!=='oral');$('startOral').classList.remove('hidden');$('oralReveal').classList.remove('hidden');$('oralReveal').disabled=false;$('timerArea').classList.add('hidden');$('timerNumber').textContent='10';$('timerBar').style.width='100%';$('hintBox').classList.remove('show');$('hintBox').textContent='';$('hintBtn').textContent='ヒントを見る';$('hintBtn').disabled=false;$('response').value='';$('response').disabled=false;$('check').disabled=false;$('practiceReveal').disabled=false;$('clozeResponse').value='';$('clozeResponse').disabled=false;$('clozeCheck').disabled=false;$('clozeReveal').disabled=false;
+ if(index>=pool.length){finishSession();return}
+ current=pool[index];$('counter').textContent=mode==='grammar'?`Q${current.qid}｜${index+1} / ${pool.length}`:`No.${current.no}｜${index+1} / ${pool.length}`;$('questionProgress').style.width=(index/pool.length*100)+'%';$('voiceTools').classList.toggle('hidden',mode==='grammar');$('stressLegend').classList.toggle('hidden',mode==='grammar');
+ if(mode==='grammar'){$('unit').textContent=current.cat;$('prompt').textContent=current.q;$('promptLabel').textContent='文法ポイントを確認';$('instruction').textContent='選択肢をクリック、または1〜4キーで回答。答えと解説の後、Enterで次の問題へ。';$('quizOptions').innerHTML='';current.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-option';b.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span>${escapeHtml(o)}</span>`;b.addEventListener('click',()=>answerQuiz(i));$('quizOptions').append(b)});$('answerText').textContent=current.opts[current.a];$('explanationText').textContent=current.why;$('answerLabel').textContent='正解・解説';$('explanationHeading').textContent='WHY / 解説';}
+ else{$('unit').textContent=current.category.replace(/^【\d+】/,'').trim();$('prompt').textContent=current.ja;$('answerText').innerHTML=highlightStress(current.en);$('explanationText').textContent=current.point;$('answerLabel').textContent='MODEL ANSWER / 模範解答';$('explanationHeading').textContent='POINT / 文法ポイント';$('promptLabel').textContent=mode==='oral'?'次の日本語を10秒以内に英語で言いましょう':mode==='cloze'?'文法ポイントになる語句を空所に入れましょう':'次の日本語を英語にしましょう';$('instruction').textContent=mode==='oral'?'10秒スタート後も「答え合わせ」またはEnterですぐに解答を確認できます。1＝言えた／2＝惜しい／3＝まだ難しい。評価後はEnterで次へ。':mode==='cloze'?'空所を入力してEnterで答え合わせ。もう一度Enterで次の問題へ。':'英文を入力してEnterで答え合わせ。もう一度Enterで次の問題へ（Shift+Enterで改行）。';if(mode==='cloze')$('clozeSentence').innerHTML=makeClozeHtml(current);}
+ renderNumberGrid();
+ requestAnimationFrame(()=>focusCurrentAnswer());
+}
+
+function focusCurrentAnswer(){
+ const focusNoScroll=(el)=>{if(!el||el.disabled)return;try{el.focus({preventScroll:true})}catch(_){el.focus()}if(typeof el.setSelectionRange==='function'){try{el.setSelectionRange(0,0)}catch(_){}}};
+ if(mode==='practice')focusNoScroll($('response'));
+ else if(mode==='cloze')focusNoScroll($('clozeResponse'));
+ else if(mode==='oral')focusNoScroll($('startOral'));
+ else if(mode==='grammar'){const first=$('quizOptions').querySelector('button:not(:disabled)');if(first)focusNoScroll(first)}
+}
+function showOralAnswer(timedOut=false){if(mode!=='oral'||answered)return;answered=true;clearTimer();$('oralReveal').blur();$('timerArea').classList.add('hidden');$('oralStartActions').classList.add('hidden');$('answerBox').classList.add('show');$('oralRateActions').classList.remove('hidden');$('feedback').className=timedOut?'feedback bad':'feedback';$('feedback').textContent=timedOut?'TIME UP! 模範解答を確認し、自分の出来具合を判定してください。':'模範解答を確認して、自分の出来具合を判定してください。';}
+function rateOral(result){
+ if(mode!=='oral'||!answered||recorded)return;
+ const correct=result==='correct',near=result==='near';
+ if(!correct)showYourAnswer('このモードでは口頭での回答を録音・文字起こししていません。模範解答と、自分が実際に言った英文を照らし合わせて確認してください。','note','ORAL RESPONSE / 口頭回答');
+ recordStudy(true,correct,result);state.points+=correct?10:near?5:1;handleResultFeedback(result);
+ if(correct){$('feedback').className='feedback good';$('feedback').textContent='言えました！ +10 POINTS';}
+ else if(near){$('feedback').className='feedback near';$('feedback').textContent='惜しい！あと少し。模範解答との違いを確認しましょう。 +5 POINTS';}
+ else{$('feedback').className='feedback bad';$('feedback').textContent='次は言えるように、解答を音読してみましょう。 +1 POINT';}
+ saveState();renderStats();$('oralRateActions').classList.add('hidden');$('oralCorrect').blur();$('oralNear').blur();$('oralRetry').blur();$('afterActions').classList.remove('hidden');
+}
+function showPracticeAnswer(scored=false,outcome='wrong',userAnswer=''){
+ if(mode!=='practice'||answered)return;
+ answered=true;$('answerBox').classList.add('show');$('practiceArea').classList.add('hidden');$('answerLabel').textContent='MODEL ANSWER / 模範解答';
+ if(scored&&outcome!=='correct'&&userAnswer){showYourAnswer(userAnswer,outcome);saveLastResponse(userAnswer,outcome);}else{clearYourAnswer();}
+ $('response').disabled=true;$('response').blur();$('check').blur();$('practiceReveal').blur();$('check').disabled=true;$('practiceReveal').disabled=true;$('hintBtn').disabled=true;$('afterActions').classList.remove('hidden');
+ if(scored){
+  const correct=outcome==='correct',near=outcome==='near';
+  recordStudy(true,correct,outcome);state.points+=correct?10:near?5:1;handleResultFeedback(outcome);
+  if(correct){$('feedback').className='feedback good';$('feedback').textContent='正解！ +10 POINTS';}
+  else if(near){$('feedback').className='feedback near';$('feedback').textContent='惜しい！かなり近いです。模範解答と異なる箇所を確認しましょう。 +5 POINTS';}
+  else{$('feedback').className='feedback bad';$('feedback').textContent='模範解答と入力が異なります。意味と文法が合っていれば、別解として自己判定できます。 +1 POINT';$('acceptAltActions').classList.remove('hidden');}
+  saveState();renderStats();
+ }else{recordStudy(false,false,'viewed');$('feedback').className='feedback';$('feedback').textContent='解答を確認しました。模範解答を音読してから次へ進みましょう。';}
+ 
+}
+function wordEditDistance(a,b){
+ const prev=Array.from({length:b.length+1},(_,i)=>i);let row=prev;
+ for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next;}
+ return row[b.length];
+}
+function practiceOutcome(typed,expected){
+ const a=norm(typed),b=norm(expected);if(a===b)return 'correct';
+ const aw=a.split(' ').filter(Boolean),bw=b.split(' ').filter(Boolean);if(!aw.length||!bw.length)return 'wrong';
+ const distance=wordEditDistance(aw,bw),similarity=1-distance/Math.max(aw.length,bw.length);
+ return distance<=2&&similarity>=.72?'near':'wrong';
+}
+function checkPractice(){
+ if(mode!=='practice'||answered)return;
+ const typed=$('response').value.trim();
+ if(!typed){$('feedback').className='feedback bad';$('feedback').textContent='英文を入力してから答え合わせをしてください。';return;}
+ showPracticeAnswer(true,practiceOutcome(typed,current.en),typed);
+}
+function showClozeAnswer(scored=true,outcome='wrong',userAnswer=''){
+ if(mode!=='cloze'||answered)return;answered=true;if(scored&&outcome!=='correct'&&userAnswer){showYourAnswer(userAnswer,outcome,'YOUR ANSWER / 空所に入力した語句');saveLastResponse(userAnswer,outcome);}else{clearYourAnswer();}$('clozeArea').classList.add('hidden');$('clozeResponse').disabled=true;$('clozeResponse').blur();$('clozeCheck').blur();$('clozeReveal').blur();$('clozeCheck').disabled=true;$('clozeReveal').disabled=true;$('answerBox').classList.add('show');$('afterActions').classList.remove('hidden');
+ if(scored){const correct=outcome==='correct',near=outcome==='near';recordStudy(true,correct,outcome);state.points+=correct?10:near?5:1;handleResultFeedback(outcome);if(correct){$('feedback').className='feedback good';$('feedback').textContent='正解！文法ポイントを押さえています。 +10 POINTS';}else if(near){$('feedback').className='feedback near';$('feedback').textContent='惜しい！語句の形を確認しましょう。 +5 POINTS';}else{$('feedback').className='feedback bad';$('feedback').textContent='模範解答を確認し、黄色の語句を意識して音読しましょう。 +1 POINT';}saveState();renderStats();}
+ else{recordStudy(false,false,'viewed');$('feedback').className='feedback';$('feedback').textContent='模範解答を表示しました。黄色の単語を意識して音読しましょう。';}
+ 
+}
+function checkCloze(){if(mode!=='cloze'||answered)return;const typed=$('clozeResponse').value.trim();if(!typed){$('feedback').className='feedback bad';$('feedback').textContent='空所に入る語句を入力してください。';return}showClozeAnswer(true,practiceOutcome(typed,CLOZE_TARGETS[current.no]||''),typed);}
+function revealCloze(){if(mode!=='cloze'||answered)return;showClozeAnswer(false,'wrong')}
+function acceptAltAnswer(){
+ if(mode!=='practice'||!answered||!recorded)return;
+ const d=dayRecord();d.correct=(d.correct||0)+1;state.totalCorrect++;state.points+=9;
+ const base=state.itemStats?.[String(current.no)],mr=base?.modes?.practice;
+ if(mr){if(mr.lastOutcome==='wrong'&&mr.wrong>0)mr.wrong--;if(mr.lastOutcome==='near'&&mr.near>0)mr.near--;mr.correct=(mr.correct||0)+1;mr.lastOutcome='correct';mr.successStreak=(mr.successStreak||0)+1;}
+ handleResultFeedback('correct',true);
+ showYourAnswer($('response').value.trim(),'accepted','YOUR ANSWER / 別解として正解にした回答');
+ $('acceptAltActions').classList.add('hidden');$('acceptAlt').blur();$('feedback').className='feedback good';$('feedback').textContent='別解として正解に記録しました。+9 POINTS';saveState();renderStats();renderNumberGrid();
+}
+function answerQuiz(i){
+ if(mode!=='grammar'||answered)return;
+ answered=true;const ok=i===current.a;
+ if(!ok){const picked=`${'ABCD'[i]}. ${current.opts[i]}`;showYourAnswer(picked,'wrong','YOUR ANSWER / あなたが選んだ選択肢');saveLastResponse(picked,'wrong');}else{clearYourAnswer();}
+ recordStudy(true,ok,ok?'correct':'wrong');
+ const buttons=[...$('quizOptions').children];buttons.forEach((b,j)=>{b.disabled=true;if(j===current.a)b.classList.add('correct');else if(j===i)b.classList.add('wrong');});
+ state.points+=ok?10:1;handleResultFeedback(ok?'correct':'wrong');
+ if(ok){$('feedback').className='feedback good';$('feedback').textContent='正解！ +10 POINTS';}
+ else{$('feedback').className='feedback bad';$('feedback').textContent='正解は '+'ABCD'[current.a]+'：'+current.opts[current.a]+'。解説を確認しましょう。';}
+ $('answerBox').classList.add('show');$('afterActions').classList.remove('hidden');document.activeElement?.blur?.();saveState();renderStats();
+}
+function revealPractice(){if(mode!=='practice'||answered)return;showPracticeAnswer(false,false)}
+function finishSession(){clearTimer();$('questionArea').classList.add('hidden');$('completeArea').classList.remove('hidden');$('completeText').textContent=`${pool.length}問のセットが終了しました。今日の学習数は ${state.studyDays[todayKey()]?.study||0} 問です。毎日少しずつ続けましょう。`;$('questionProgress').style.width='100%'}
+function nextQuestion(){if(!answered)return;if(mode==='oral'&&!recorded)return;index++;renderQuestion();}
+function skip(){clearTimer();if(mode==='grammar'&&!answered){recordStudy(true,false,'wrong');handleResultFeedback('wrong');$('feedback').className='feedback bad';$('feedback').textContent='パスしました。復習対象に追加しました。';$('afterActions').classList.remove('hidden');$('grammarArea').classList.add('hidden');answered=true;return}index++;renderQuestion()}
+function newSession(){buildPool()}
+function renderCalendar(){const y=monthCursor.getFullYear(),m=monthCursor.getMonth();$('monthLabel').textContent=`${y}年 ${m+1}月`;const first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),wrap=$('calendar');wrap.innerHTML='';['月','火','水','木','金','土','日'].forEach(w=>{const el=document.createElement('div');el.className='weekday';el.textContent=w;wrap.append(el)});for(let i=0;i<offset;i++){const e=document.createElement('div');e.className='day empty';wrap.append(e)}for(let d=1;d<=days;d++){const dt=new Date(y,m,d),k=dateKey(dt),rec=state.studyDays[k],b=document.createElement('button');b.className='day'+(k===todayKey()?' today':'')+(rec?.study?' studied':'')+(k===selectedDate?' selected':'');b.textContent=d;b.title=rec?.study?`${rec.study}問学習`:`${k}`;b.addEventListener('click',()=>{selectedDate=k;renderCalendar()});wrap.append(b)}const rec=state.studyDays[selectedDate];$('calendarInfo').textContent=rec?.study?`${selectedDate}：${rec.study}問学習（10秒 ${rec.oral||0} / 英作文 ${rec.practice||0} / 空所 ${rec.cloze||0} / 文法 ${rec.grammar||0}）`:`${selectedDate}：学習記録はありません。`}
+function hintText(q){let p=(q.point||'').replace(/（[^）]*）/g,'').replace(/※.*$/,'').replace(/\s+/g,' ').trim();if(!p)p='主語と動詞を先に決め、文の中心から作りましょう。';return `ヒント：${p}\nまずはこの表現・文法ポイントを使い、主語と動詞を組み立ててみましょう。`}
+function showHint(){if(mode!=='practice'||answered)return;const box=$('hintBox');if(box.classList.contains('show')){box.classList.remove('show');return}box.textContent=hintText(current);box.classList.add('show');$('hintBtn').textContent='ヒントを閉じる'}
+function findGoogleUSVoice(){
+ return voices.find(v=>/^google us english$/i.test((v.name||'').trim()) && /^en[-_]us$/i.test(v.lang||''))
+     || voices.find(v=>/google us english/i.test(v.name||'') && /^en[-_]us$/i.test(v.lang||''))
+     || null;
+}
+function populateVoices(){
+ if(!('speechSynthesis'in window)){$('voiceStatus').textContent='このブラウザーでは音声読み上げに対応していません。';$('voiceSetupStatus').textContent='音声合成 API が利用できません。Chrome など、Google US Englishを利用できるブラウザーで開いてください。';return}
+ voices=speechSynthesis.getVoices();
+ selectedVoice=findGoogleUSVoice()||null;
+ if(!selectedVoice){
+  $('voiceStatus').textContent='Google US English を待機中…';
+  $('voiceSetupStatus').textContent='Google US English がまだ音声一覧にありません。音声一覧の読み込み後に自動で固定します。別の音声には切り替えません。';
+  return;
+ }
+ state.voiceURI=selectedVoice.voiceURI;
+ state.voiceGender='google-us-female';
+ saveState();
+ $('voiceStatus').textContent=`Google US English 固定：${selectedVoice.name} (${selectedVoice.lang})`;
+ $('voiceSetupStatus').textContent='Google US English（以前の女性の声）を選択しています。英文と英語リアクションはすべてこの音声で読み上げます。';
+}
+function speakAnswer(){if(!('speechSynthesis'in window)){alert('このブラウザーでは音声読み上げに対応していません。');return}if(!selectedVoice){$('voiceStatus').textContent='Google US English が利用できる状態になってから再生してください。';return}const text=mode==='grammar'?current.opts[current.a]:current.en;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=Number($('voiceRate').value);u.pitch=1;u.volume=1;if(selectedVoice)u.voice=selectedVoice;speechSynthesis.speak(u)}
+$('modeOral').addEventListener('click',()=>setMode('oral'));$('modePractice').addEventListener('click',()=>setMode('practice'));$('modeCloze').addEventListener('click',()=>setMode('cloze'));$('modeGrammar').addEventListener('click',()=>setMode('grammar'));
+$('category').addEventListener('change',buildPool);$('order').addEventListener('change',buildPool);$('numberFilter').addEventListener('change',buildPool);
+$('startOral').addEventListener('click',startTimer);$('oralReveal').addEventListener('click',()=>showOralAnswer(false));$('oralCorrect').addEventListener('click',()=>rateOral('correct'));$('oralNear').addEventListener('click',()=>rateOral('near'));$('oralRetry').addEventListener('click',()=>rateOral('wrong'));$('toggleSound').addEventListener('click',toggleSound);$('feedbackStyle').addEventListener('change',()=>{state.feedbackStyle=$('feedbackStyle').value;saveState();updateFeedbackStyle()});
+$('hintBtn').addEventListener('click',showHint);$('check').addEventListener('click',checkPractice);$('clozeCheck').addEventListener('click',checkCloze);$('clozeReveal').addEventListener('click',revealCloze);$('practiceReveal').addEventListener('click',revealPractice);$('acceptAlt').addEventListener('click',acceptAltAnswer);$('response').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();checkPractice()}});
+$('skipQuiz').addEventListener('click',skip);$('next').addEventListener('click',nextQuestion);$('again').addEventListener('click',newSession);
+$('prevMonth').addEventListener('click',()=>{monthCursor.setMonth(monthCursor.getMonth()-1);renderCalendar()});$('nextMonth').addEventListener('click',()=>{monthCursor.setMonth(monthCursor.getMonth()+1);renderCalendar()});
+$('speak').addEventListener('click',speakAnswer);$('previewSound').addEventListener('click',previewSound);$('previewReaction').addEventListener('click',()=>speakReaction('Awesome!','correct'));$('refreshVoices').addEventListener('click',populateVoices);
+// Keyboard-first workflow: Return checks/reveals; the next Return advances.
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.repeat&&!e.isComposing){
+  if(e.ctrlKey||e.metaKey)return;
+  const target=e.target;
+  if(target&&target.tagName==='SELECT')return;
+  if(target&&target.tagName==='BUTTON'&& !target.disabled){
+   if(['next','acceptAlt','oralCorrect','oralNear','oralRetry'].includes(target.id))return; // use the button's native action
+   if(!answered)return; // do not hijack ordinary controls before answering
+  }
+  if(answered){
+   if(mode==='oral'&&!recorded)return; // oral self-rating is required before advancing
+   e.preventDefault();nextQuestion();return;
+  }
+  if(mode==='practice'){
+   if(e.shiftKey)return;
+   e.preventDefault();checkPractice();return;
+  }
+  if(mode==='cloze'){
+   e.preventDefault();checkCloze();return;
+  }
+  if(mode==='oral'){
+   e.preventDefault();
+   if(timerId){showOralAnswer(false);}else{startTimer();}
+   return;
+  }
+ }
+ if(answered&&mode==='oral'&&!recorded&&['1','2','3'].includes(e.key)){
+  e.preventDefault();rateOral(e.key==='1'?'correct':e.key==='2'?'near':'wrong');return;
+ }
+ if(!answered&&mode==='grammar'&&['1','2','3','4'].includes(e.key)){
+  e.preventDefault();answerQuiz(Number(e.key)-1);return;
+ }
+});
+if('speechSynthesis'in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices;setTimeout(populateVoices,700)}
+renderStats();renderCalendar();updateSoundButton();updateFeedbackStyle();setMode(['oral','practice','cloze','grammar'].includes(state.lastMode)?state.lastMode:'oral');
+</script>
+</body>
+</html>
