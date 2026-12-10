@@ -23,7 +23,12 @@ button:active{transform:translateY(1px)}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 button.active,button.primary{background:var(--yellow);color:#111;border-color:#111;font-weight:850}
 button:disabled{opacity:.45;cursor:not-allowed}
-.tabs button{min-width:200px;flex:1}
+.tabs button{min-width:145px;flex:1;padding:9px 12px;font-size:14px;line-height:1.35}
+.daily-goals-top{margin:0 0 16px;padding:13px 16px;border:1.5px solid #111;border-radius:14px;background:#fffdf5}
+.daily-goals-top .goal-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.daily-goals-top .goal{margin:0}
+.daily-goals-top .goalbar{height:9px}
+.daily-goals-top .small{margin:8px 0 0;color:#555;font-size:12px}
 .controls select{min-width:160px;max-width:100%}
 .card{background:#fff;border:2px solid #111;border-radius:18px;padding:16px clamp(14px,3vw,28px) 18px;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;box-shadow:0 8px 22px #00000012}
 .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:15px;flex-wrap:wrap}
@@ -104,6 +109,8 @@ textarea{min-height:62px;resize:vertical;max-width:950px;display:block;margin:0 
 .rank-name{display:inline-block;font-size:20px;color:#111;background:var(--yellow);font-weight:900;padding:2px 9px;border-radius:6px}
 .rank-desc{font-size:12px;color:#555;margin-top:5px}
 .rank-meter{height:10px;background:#e5e5e5;border:1px solid #111;border-radius:20px;margin-top:9px;overflow:hidden}.rank-meter span{height:100%;display:block;background:var(--yellow)}
+.rank-ladder{margin-top:16px;border-top:1px solid #ddd;padding-top:11px}.rank-ladder-title{font-size:12px;font-weight:900;letter-spacing:.04em;margin-bottom:8px}.rank-step{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 9px;border-radius:7px;font-size:12px;color:#666}.rank-step b{font-size:12px;min-width:82px;color:#333}.rank-step span{text-align:right}.rank-step.current{background:var(--yellow);color:#111;font-weight:850}.rank-step.current b{color:#111}.rank-step.achieved b:before{content:"✓ ";}.rank-step.next{border:1px dashed #999;color:#333}
+@media(max-width:560px){.rank-step{align-items:flex-start;flex-direction:column;gap:2px}.rank-step span{text-align:left}}
 .calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.calendar-head button{padding:5px 12px;min-width:40px}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .weekday{text-align:center;font-size:12px;font-weight:850;color:#555;padding:4px 0}
@@ -119,7 +126,7 @@ textarea{min-height:62px;resize:vertical;max-width:950px;display:block;margin:0 
 #afterActions button{width:100%;min-height:52px;font-size:18px;font-weight:900;}
 body:has(#afterActions:not(.hidden)){padding-bottom:78px}
 @media(max-width:700px){header{padding:18px}.header-side{display:none}main{padding:16px 14px 28px}.dashboard{grid-template-columns:1fr}.card{padding:20px}.prompt{font-size:clamp(22px,4.2vw,30px)}.answer-en{font-size:clamp(21px,4vw,29px)}}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-options{grid-template-columns:1fr}.tabs{width:100%}.tabs button{min-width:100%;flex:1}.controls{width:100%}.controls select{flex:1;min-width:0;width:100%}.toolbar{align-items:stretch}.card{padding:17px}.actions button{flex:1;min-width:125px}.bottom-nav{align-items:stretch}.bottom-nav>.small{width:100%}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-options{grid-template-columns:1fr}.tabs{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{min-width:0;flex:initial;padding:8px 9px;font-size:13px}.controls{width:100%}.controls select{flex:1;min-width:0;width:100%}.toolbar{align-items:stretch}.card{padding:17px}.actions button{flex:1;min-width:125px}.bottom-nav{align-items:stretch}.bottom-nav>.small{width:100%}}
 </style>
 </head>
 <body>
@@ -128,6 +135,13 @@ body:has(#afterActions:not(.hidden)){padding-bottom:78px}
  <div class="header-side">95 SENTENCES · DAILY MASTERY</div>
 </header>
 <main>
+ <section class="daily-goals-top" id="dailyGoals">
+  <div class="goal-pair">
+   <div class="goal"><div class="goal-line"><span>①〜③ 今日の目標</span><b id="todayGoal">0 / 10</b></div><div class="goalbar"><span id="todayGoalBar" style="width:0%"></span></div></div>
+   <div class="goal"><div class="goal-line"><span>④ 4択クイズの目標</span><b id="grammarGoal">0 / 10</b></div><div class="goalbar"><span id="grammarGoalBar" style="width:0%"></span></div></div>
+  </div>
+  <p class="small">①〜③で10問以上、④で10問以上に取り組むと、今日の目標達成です。</p>
+ </section>
  <div class="toolbar">
   <div class="tabs">
    <button id="modeOral" class="active">① 10秒以内に英語で言おう</button>
@@ -191,14 +205,22 @@ body:has(#afterActions:not(.hidden)){padding-bottom:78px}
   <section class="dashboard-card">
    <h2>YOUR PROGRESS</h2>
    <div class="stats"><div class="stat">TOTAL POINTS<b id="points">0</b></div><div class="stat">DAILY STREAK<b id="streak">0日</b></div><div class="stat">RANK<b id="rankShort">START</b></div><div class="stat">ACCURACY<b id="accuracy">—</b></div></div>
-   <div class="rank-box"><div><div class="rank-name" id="rankName">STARTER</div><div class="rank-desc" id="rankDesc">まずは学習を始めよう。</div></div><div style="font-size:30px" aria-hidden="true">★</div></div>
-   <div class="goal-line"><span>総合正答率</span><b id="rankPercent">—</b></div><div class="rank-meter"><span id="rankMeter" style="width:0%"></span></div><p class="rank-desc" id="rankNext">正解を積み重ねてランクアップ。</p>
+   <div class="rank-box"><div><div class="rank-name" id="rankName">STARTER</div><div class="rank-desc" id="rankDesc">まずは5問チャレンジして、BRONZEを目指そう！</div></div><div style="font-size:30px" aria-hidden="true">★</div></div>
+   <div class="goal-line"><span>総合正答率</span><b id="rankPercent">—</b></div><div class="rank-meter"><span id="rankMeter" style="width:0%"></span></div><p class="rank-desc" id="rankNext">まずは5問チャレンジ！</p>
+   <div class="rank-ladder" id="rankLadder">
+    <div class="rank-ladder-title">RANK LIST｜ランク一覧</div>
+    <div class="rank-step" data-rank="STARTER"><b>STARTER</b><span>0〜4問｜まずは5問に挑戦</span></div>
+    <div class="rank-step" data-rank="BRONZE"><b>BRONZE</b><span>5問以上</span></div>
+    <div class="rank-step" data-rank="SILVER"><b>SILVER</b><span>10問以上・正答率60%以上</span></div>
+    <div class="rank-step" data-rank="GOLD"><b>GOLD</b><span>20問以上・正答率75%以上</span></div>
+    <div class="rank-step" data-rank="PLATINUM"><b>PLATINUM</b><span>40問以上・正答率85%以上</span></div>
+    <div class="rank-step" data-rank="MASTER"><b>MASTER</b><span>60問以上・正答率95%以上</span></div>
+   </div>
   </section>
   <section class="dashboard-card">
    <h2>STUDY CALENDAR</h2>
    <div class="calendar-head"><button id="prevMonth" aria-label="前の月">‹</button><b id="monthLabel"></b><button id="nextMonth" aria-label="次の月">›</button></div>
    <div id="calendar" class="calendar"></div><div id="calendarInfo" class="calendar-info">学習した日には黄色がつきます。</div>
-   <div class="goal"><div class="goal-line"><span>今日の目標（5問）</span><b id="todayGoal">0 / 5</b></div><div class="goalbar"><span id="todayGoalBar" style="width:0%"></span></div></div>
   </section>
   <section class="dashboard-card">
    <h2>YOUR RECORD</h2>
@@ -336,8 +358,9 @@ function recordStudy(attempted=false,correct=false,outcome=null){
  updateBestStreak();saveState();renderStats();renderCalendar();renderNumberGrid();
 }
 function accuracy(){return state.totalAttempts?Math.round(state.totalCorrect/state.totalAttempts*100):0}
-function rankInfo(){const a=accuracy(),n=state.totalAttempts;if(n>=60&&a>=95)return {name:'MASTER',short:'MASTER',desc:'60問以上・正答率95%以上。95文マスター級！',next:100,need:60};if(n>=40&&a>=85)return {name:'PLATINUM',short:'PLAT',desc:'40問以上・正答率85%以上。安定した実力！',next:95,need:60};if(n>=20&&a>=75)return {name:'GOLD',short:'GOLD',desc:'20問以上・正答率75%以上。かなり定着！',next:85,need:40};if(n>=10&&a>=60)return {name:'SILVER',short:'SILVER',desc:'10問以上・正答率60%以上。基礎が定着中！',next:75,need:20};if(n>=5)return {name:'BRONZE',short:'BRONZE',desc:'まずは5問クリア。正答率を上げよう。',next:60,need:10};return {name:'STARTER',short:'START',desc:'まずは5問チャレンジしてランク判定！',next:60,need:5}}
-function renderStats(){const streak=getStreak(),a=accuracy(),r=rankInfo();$('points').textContent=state.points;$('streak').textContent=streak+'日';$('rankShort').textContent=r.short;$('accuracy').textContent=state.totalAttempts?a+'%':'—';$('rankName').textContent=r.name;$('rankDesc').textContent=r.desc;$('rankPercent').textContent=state.totalAttempts?a+'%':'—';$('rankMeter').style.width=a+'%';$('rankNext').textContent=r.name==='MASTER'?'最高ランクを維持しよう。':`次の判定まで：解答 ${Math.max(0,r.need-state.totalAttempts)} 問・正答率 ${r.next}% が目安。`;$('totalAttempts').textContent=state.totalAttempts;$('totalCorrect').textContent=state.totalCorrect;$('studyDays').textContent=Object.values(state.studyDays).filter(x=>x?.study>0).length;$('bestStreak').textContent=(state.bestStreak||0)+'日';const today=state.studyDays[todayKey()]?.study||0;$('todayGoal').textContent=Math.min(today,5)+' / 5';$('todayGoalBar').style.width=Math.min(100,today/5*100)+'%'}
+function rankInfo(){const a=accuracy(),n=state.totalAttempts;if(n>=60&&a>=95)return {name:'MASTER',short:'MASTER',desc:'MASTER達成！高い正答率を維持しよう。',next:100,need:60,targetName:'MASTER',targetAttempts:60,targetAccuracy:95};if(n>=40&&a>=85)return {name:'PLATINUM',short:'PLAT',desc:'PLATINUM達成！安定した実力が身についています。',next:95,need:60,targetName:'MASTER',targetAttempts:60,targetAccuracy:95};if(n>=20&&a>=75)return {name:'GOLD',short:'GOLD',desc:'GOLD達成！さらに正確さを高めよう。',next:85,need:40,targetName:'PLATINUM',targetAttempts:40,targetAccuracy:85};if(n>=10&&a>=60)return {name:'SILVER',short:'SILVER',desc:'SILVER達成！基礎が定着してきました。',next:75,need:20,targetName:'GOLD',targetAttempts:20,targetAccuracy:75};if(n>=5)return {name:'BRONZE',short:'BRONZE',desc:'BRONZE達成！次は10問チャレンジして、正答率60%以上でSILVERを目指そう！',next:60,need:10,targetName:'SILVER',targetAttempts:10,targetAccuracy:60};return {name:'STARTER',short:'START',desc:'まずは5問チャレンジして、BRONZEを目指そう！',next:0,need:5,targetName:'BRONZE',targetAttempts:5,targetAccuracy:0}}
+function renderRankLadder(current){const order=['STARTER','BRONZE','SILVER','GOLD','PLATINUM','MASTER'],idx=order.indexOf(current);document.querySelectorAll('.rank-step').forEach(el=>{const i=order.indexOf(el.dataset.rank);el.classList.toggle('current',i===idx);el.classList.toggle('achieved',i<idx);el.classList.toggle('next',i===idx+1)})}
+function renderStats(){const streak=getStreak(),a=accuracy(),r=rankInfo();renderRankLadder(r.name);$('points').textContent=state.points;$('streak').textContent=streak+'日';$('rankShort').textContent=r.short;$('accuracy').textContent=state.totalAttempts?a+'%':'—';$('rankName').textContent=r.name;$('rankDesc').textContent=r.desc;$('rankPercent').textContent=state.totalAttempts?a+'%':'—';$('rankMeter').style.width=a+'%';$('rankNext').textContent=r.name==='MASTER'?'最高ランク達成！この調子で学習を続けよう。':r.name==='STARTER'?'まずは5問チャレンジ！':`次は${r.targetAttempts}問チャレンジして、正答率${r.targetAccuracy}%以上で${r.targetName}を目指そう！`;$('totalAttempts').textContent=state.totalAttempts;$('totalCorrect').textContent=state.totalCorrect;$('studyDays').textContent=Object.values(state.studyDays).filter(x=>x?.study>0).length;$('bestStreak').textContent=(state.bestStreak||0)+'日';const rec=state.studyDays[todayKey()]||{};const core=(rec.oral||0)+(rec.practice||0)+(rec.cloze||0),grammar=rec.grammar||0;$('todayGoal').textContent=Math.min(core,10)+' / 10';$('todayGoalBar').style.width=Math.min(100,core/10*100)+'%';$('grammarGoal').textContent=Math.min(grammar,10)+' / 10';$('grammarGoalBar').style.width=Math.min(100,grammar/10*100)+'%';}
 function buildCategories(){const sel=$('category'),previous=sel.value||'all';sel.innerHTML='';const all=document.createElement('option');all.value='all';all.textContent='全範囲';sel.append(all);const arr=(mode==='grammar')?QUIZ:DATA;const key=mode==='grammar'?'cat':'category';[...new Set(arr.map(x=>x[key]))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.append(o)});sel.value=[...sel.options].some(o=>o.value===previous)?previous:'all'}
 function getQuestionRecord(q){
  if(mode==='grammar')return state.quizStats?.[String(q.qid)]||null;
@@ -522,7 +545,7 @@ function answerQuiz(i){
  $('answerBox').classList.add('show');$('afterActions').classList.remove('hidden');document.activeElement?.blur?.();saveState();renderStats();
 }
 function revealPractice(){if(mode!=='practice'||answered)return;showPracticeAnswer(false,false)}
-function finishSession(){clearTimer();$('questionArea').classList.add('hidden');$('completeArea').classList.remove('hidden');$('completeText').textContent=`${pool.length}問のセットが終了しました。今日の学習数は ${state.studyDays[todayKey()]?.study||0} 問です。毎日少しずつ続けましょう。`;$('questionProgress').style.width='100%'}
+function finishSession(){clearTimer();$('questionArea').classList.add('hidden');$('completeArea').classList.remove('hidden');const rec=state.studyDays[todayKey()]||{},core=(rec.oral||0)+(rec.practice||0)+(rec.cloze||0),grammar=rec.grammar||0;$('completeText').textContent=`${pool.length}問のセットが終了しました。今日の学習：①〜③ ${core} / 10問、④ ${grammar} / 10問。両方の目標達成を目指しましょう。`;$('questionProgress').style.width='100%'}
 function nextQuestion(){if(!answered)return;if(mode==='oral'&&!recorded)return;index++;renderQuestion();}
 function skip(){clearTimer();if(mode==='grammar'&&!answered){recordStudy(true,false,'wrong');handleResultFeedback('wrong');$('feedback').className='feedback bad';$('feedback').textContent='パスしました。復習対象に追加しました。';$('afterActions').classList.remove('hidden');$('grammarArea').classList.add('hidden');answered=true;return}index++;renderQuestion()}
 function newSession(){buildPool()}
