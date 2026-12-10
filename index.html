@@ -229,11 +229,11 @@ body:has(#afterActions:not(.hidden)){padding-bottom:78px}
   </section>
   <section class="dashboard-card">
    <h2>VOICE SETUP</h2>
-   <p class="side-note">英文の読み上げと英語リアクションは、Google US English（以前の女性音声）に固定します。ブラウザーがこの音声を提供していない場合は、利用可能な en-US 音声に一時的に切り替わります。</p>
+   <p class="side-note">英文の読み上げと英語リアクションはGoogle US Englishを優先します。利用できない場合は、利用可能なen-US音声またはブラウザー標準音声で再生します。</p>
    <div class="actions" style="justify-content:flex-start"><button id="toggleSound" class="primary" aria-pressed="true">効果音：ON</button><button id="previewSound">効果音を試聴</button><button id="previewReaction">英語リアクションを試聴</button><button id="refreshVoices">音声を再確認</button></div>
    <label class="sound-key" for="feedbackStyle">リアクションセット　<select id="feedbackStyle"><option value="both">効果音＋英語リアクション（おすすめ）</option><option value="phrases">英語リアクションのみ（音声）</option><option value="sound">従来の効果音のみ</option></select></label>
    <p class="side-note" id="feedbackStyleHelp">正解・惜しい・不正解の英語リアクションをGoogle US Englishで再生します。コンボ演出はありません。</p>
-   <div class="voice-tools" style="justify-content:flex-start;margin-top:8px"><span class="pill">VOICE：Google US English（固定）</span><label class="small">音声速度 <select id="voiceRate"><option value="0.8">0.8x</option><option value="0.9" selected>0.9x</option><option value="1">1.0x</option><option value="1.1">1.1x</option></select></label></div>
+   <div class="voice-tools" style="justify-content:flex-start;margin-top:8px"><span class="pill">VOICE：Google US English優先（自動フォールバックあり）</span><label class="small">音声速度 <select id="voiceRate"><option value="0.8">0.8x</option><option value="0.9" selected>0.9x</option><option value="1">1.0x</option><option value="1.1">1.1x</option></select></label></div>
    <div id="voiceSetupStatus" class="voice-status-block">Google US English の音声を確認しています。</div>
    <div class="sound-key">効果音：正解＝上昇チャイム　／　惜しい＝ピン・ポン　／　不正解＝低音ブザー。英語リアクションは判定ごとにランダムで選ばれます。</div>
   </section>
@@ -252,7 +252,7 @@ const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-$
 const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const defaultState=()=>({points:0,totalAttempts:0,totalCorrect:0,studyDays:{},itemStats:{},quizStats:{},bestStreak:0,voiceURI:'',voiceGender:'google-us-female',lastMode:'oral',soundEnabled:true,feedbackStyle:'both'});
 let state=loadState();
-function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE)||'{}');const v={...defaultState(),...raw};v.itemStats=v.itemStats||{};v.quizStats=v.quizStats||{};v.voiceGender='google-us-female';if(v.dataRevision!=='74-ask-to-v1'){delete v.itemStats['74'];v.dataRevision='74-ask-to-v1'}if(raw.reactionPrefsUpdated!==true&&v.feedbackStyle==='sound')v.feedbackStyle='both';v.reactionPrefsUpdated=true;return v}catch(e){return defaultState()}}
+function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE)||'{}');const v={...defaultState(),...raw};v.itemStats=v.itemStats||{};v.quizStats=v.quizStats||{};v.voiceGender='google-us-female';if(v.dataRevision!=='74-ask-to-v1'){delete v.itemStats['74'];v.dataRevision='74-ask-to-v1'}if(v.feedbackStyle==='sound')v.feedbackStyle='both';v.reactionPrefsUpdated=true;return v}catch(e){return defaultState()}}
 function saveState(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
 let mode='oral',pool=[],index=0,current=null,answered=false,recorded=false,seconds=10,timerId=null,monthCursor=new Date(),selectedDate=todayKey(),voices=[],selectedVoice=null,timerEnd=0;
 function norm(s){return (s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']/g,' ').replace(/\s+/g,' ').trim()}
@@ -298,7 +298,7 @@ const REACTION_PHRASES={
 };
 function chooseReaction(list){return list[Math.floor(Math.random()*list.length)]}
 function speakReaction(text,result='correct'){
- if(!('speechSynthesis'in window)||!selectedVoice)return;
+ if(!('speechSynthesis'in window))return;
  try{
   speechSynthesis.cancel();
   const profiles={
@@ -309,8 +309,9 @@ function speakReaction(text,result='correct'){
   const p=profiles[text]||({correct:{rate:1.04,pitch:1.12},near:{rate:.97,pitch:1.04},wrong:{rate:.98,pitch:1.0}}[result]||{rate:1,pitch:1});
   const u=new SpeechSynthesisUtterance(text);
   u.lang='en-US';u.rate=p.rate;u.pitch=p.pitch;u.volume=1;
-  if(selectedVoice)u.voice=selectedVoice;
-  setTimeout(()=>speechSynthesis.speak(u),state.feedbackStyle==='both'?560:80);
+  const reactionVoice=selectedVoice||voices.find(v=>/^en[-_]us$/i.test(v.lang||''))||null;
+  if(reactionVoice)u.voice=reactionVoice;
+  setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},state.feedbackStyle==='both'?560:80);
  }catch(e){}
 }
 function handleResultFeedback(result){
@@ -563,14 +564,14 @@ function populateVoices(){
  selectedVoice=findGoogleUSVoice()||null;
  if(!selectedVoice){
   $('voiceStatus').textContent='Google US English を待機中…';
-  $('voiceSetupStatus').textContent='Google US English がまだ音声一覧にありません。音声一覧の読み込み後に自動で固定します。別の音声には切り替えません。';
+  $('voiceSetupStatus').textContent='Google US English が見つからないため、英語リアクションは利用可能な en-US 音声、またはブラウザー標準音声で再生します。';
   return;
  }
  state.voiceURI=selectedVoice.voiceURI;
  state.voiceGender='google-us-female';
  saveState();
  $('voiceStatus').textContent=`Google US English 固定：${selectedVoice.name} (${selectedVoice.lang})`;
- $('voiceSetupStatus').textContent='Google US English（以前の女性の声）を選択しています。英文と英語リアクションはすべてこの音声で読み上げます。';
+ $('voiceSetupStatus').textContent='Google US English を優先して使用します。利用できない場合は、利用可能な en-US 音声またはブラウザー標準音声に自動で切り替えます。';
 }
 function speakAnswer(){if(!('speechSynthesis'in window)){alert('このブラウザーでは音声読み上げに対応していません。');return}if(!selectedVoice){$('voiceStatus').textContent='Google US English が利用できる状態になってから再生してください。';return}const text=mode==='grammar'?current.opts[current.a]:current.en;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=Number($('voiceRate').value);u.pitch=1;u.volume=1;if(selectedVoice)u.voice=selectedVoice;speechSynthesis.speak(u)}
 $('modeOral').addEventListener('click',()=>setMode('oral'));$('modePractice').addEventListener('click',()=>setMode('practice'));$('modeCloze').addEventListener('click',()=>setMode('cloze'));$('modeGrammar').addEventListener('click',()=>setMode('grammar'));
