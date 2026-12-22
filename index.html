@@ -134,13 +134,13 @@ body:has(#afterActions:not(.hidden)){padding-bottom:78px}
  <div><h1>瞬間英作文95</h1><p>考える・口に出す・使いこなす。毎日少しずつ、95文をマスターしよう。</p></div>
  <div class="header-side">95 SENTENCES · DAILY MASTERY</div>
 </header>
-<main>
+<section id="cloudPanel" style="max-width:760px;margin:20px auto;padding:20px;border:2px solid #111;border-radius:14px;background:#fffdf5"><h2>学習アカウント</h2><form id="cloudLogin"><p class="small">別の端末でも同じID・PINを使用してください。旧アプリで学習した端末では、ログイン後に旧学習記録を移行してください。判断に迷う場合は先生に相談してください。</p><label>8桁ID<input id="cloudId" type="text" inputmode="numeric" pattern="[0-9]{8}" required autocomplete="username"></label><label>4桁PIN<input id="cloudPin" type="password" inputmode="numeric" pattern="[0-9]{4}" required autocomplete="current-password" style="width:100%;padding:12px;border:2px solid #111;border-radius:10px"></label><label style="display:block;margin:8px 0"><input type="checkbox" id="registerMode"> 初回登録（未登録の場合のみ）</label><label id="activationLabel" hidden>登録コード<input id="activationCode" type="text" autocomplete="off" maxlength="16" disabled></label><button class="primary" type="submit" id="authSubmit">ログイン</button></form><div id="cloudActions" hidden><button id="cloudSync">同期する</button> <button id="cloudLogout">ログアウト</button> <span id="yearLabel" class="small"></span><div id="legacyControls" hidden><button id="legacyImport">この端末の旧学習記録を確認</button><button id="legacyDownload" disabled>旧記録を保存（JSON）</button><p class="small" id="legacyNotice" role="status"></p><div style="margin-top:12px"><label for="backupFile">旧記録バックアップ（TXT / JSON）</label><input id="backupFile" type="file" accept=".txt,.json" style="display:block;max-width:100%"><pre id="backupPreview" style="white-space:pre-wrap"></pre><button id="backupApply" disabled>本人の記録として提出</button><p class="small">旧記録は確認用として別保存します。現在の学習回数や観点3には自動加算しません。</p></div></div></div><p id="evaluationStatus" role="status" class="small">評価記録：ログイン後に送信します。</p><p id="cloudStatus" role="status">初めての方は初回登録を選択してください。登録済みの方は同じIDとPINでログインしてください。</p></section><main inert style="display:none">
  <section class="daily-goals-top" id="dailyGoals">
   <div class="goal-pair">
    <div class="goal"><div class="goal-line"><span>①〜③ 今日の目標</span><b id="todayGoal">0 / 10</b></div><div class="goalbar"><span id="todayGoalBar" style="width:0%"></span></div></div>
    <div class="goal"><div class="goal-line"><span>④ 4択クイズの目標</span><b id="grammarGoal">0 / 10</b></div><div class="goalbar"><span id="grammarGoalBar" style="width:0%"></span></div></div>
   </div>
-  <p class="small">①〜③で10問以上、④で10問以上に取り組むと、今日の目標達成です。</p>
+  <p class="small">①〜③で10問以上、④で10問以上に取り組むと、今日の目標達成です。表示は練習用です。観点3はサーバーに送信された解答記録で評価し、オフライン分は先生が確認します。パスや模範解答の閲覧だけでは学習回数・ノルマ・評価に加算されません。</p>
  </section>
  <div class="toolbar">
   <div class="tabs">
@@ -245,7 +245,7 @@ const CLOZE_TARGETS={"1":"from Osaka","2":"like","3":"interested in","4":"ride m
 const QUIZ=[{"cat":"前置詞・動名詞","q":"without / by / in などの前置詞の後ろに「動詞」を置く場合、基本的にどの形にする？","opts":["動詞の原形","過去形","動名詞（-ing形）","to + 動詞の原形"],"a":2,"why":"前置詞の後ろに動詞を置く場合は動名詞（-ing形）にします。例：without using a dictionary / interested in eating vegetables。前置詞の後ろには名詞も置けます。"},{"cat":"前置詞・動名詞","q":"Thanks for の後ろに「手伝ってくれて」の意味を続けるとき、正しい形は？","opts":["help","helped","to help","helping"],"a":3,"why":"for は前置詞なので、動詞を続ける場合は -ing形にします。Thanks for helping me.（手伝ってくれてありがとう）"},{"cat":"前置詞・動名詞","q":"「辞書を使わずに読む」を表す正しい形は？","opts":["without use a dictionary","without using a dictionary","without used a dictionary","without to use a dictionary"],"a":1,"why":"without は前置詞です。後ろに動作を置く場合は using のように動名詞にします。"},{"cat":"前置詞・動名詞","q":"be interested in の in の後ろに動詞を置くときの形は？","opts":["動詞の原形","to + 動詞の原形","動名詞（-ing形）","過去分詞"],"a":2,"why":"interested in の in は前置詞です。したがって be interested in eating のように -ing形が続きます。"},{"cat":"前置詞・動名詞","q":"「図書館で一緒に勉強するのはどう？」の自然な形は？","opts":["How about study together?","How about to study together?","How about studying together?","How about studied together?"],"a":2,"why":"How about の about は前置詞なので、後ろは studying のような動名詞になります。"},{"cat":"前置詞・動名詞","q":"look forward to の to の後ろに動詞を置くときの形は？","opts":["動詞の原形","動名詞（-ing形）","過去形","to不定詞"],"a":1,"why":"look forward to の to は不定詞の to ではなく前置詞です。look forward to seeing you のように -ing形を使います。"},{"cat":"動詞の形","q":"want + 人 + ___ の形で「人に～してほしい」と言う。空所に入る形は？","opts":["動詞の原形","過去形","to + 動詞の原形","動名詞"],"a":2,"why":"want + 人 + to do で「人に～してほしい」。例：I want him to study harder."},{"cat":"動詞の形","q":"tell + 人 + ___ の形で「人に～するように言う」と言う。","opts":["to + 動詞の原形","動名詞","過去分詞","現在分詞"],"a":0,"why":"tell + 人 + to do の形です。例：Our teacher told us to read aloud."},{"cat":"動詞の形","q":"「私は友達にノートを見せるように頼みました」の自然な英文は？","opts":["I asked my friend show me her notebook.","I asked my friend to show me her notebook.","I asked my friend showing me her notebook.","I asked to my friend to show me her notebook."],"a":1,"why":"ask + 人 + to do で「人に～するように頼む」。ask の直後に人を置き、その後ろに to + 動詞の原形を続けます。"},{"cat":"動詞の形","q":"help + 人 + ___ の形で「人が～するのを手伝う」と言う。","opts":["動詞の原形（または to不定詞）","過去形のみ","動名詞のみ","過去分詞のみ"],"a":0,"why":"help + 人 + 動詞の原形、または help + 人 + to do が使えます。例：help me peel the onions。"},{"cat":"動詞の形","q":"「英語を勉強するのに30分を費やす」の形は？","opts":["spend 30 minutes study","spend 30 minutes to study","spend 30 minutes studied","spend 30 minutes studying"],"a":3,"why":"spend + 時間 + -ing で「～するのに時間を費やす」。例：spends 30 minutes studying English。"},{"cat":"動詞の形","q":"go shopping のように「～しに行く」を表す形は？","opts":["go + 動名詞","go + 過去形","go + 過去分詞","go + that節"],"a":0,"why":"go shopping / go swimming など、活動を表す go の後ろには動名詞を使います。"},{"cat":"疑問文・助動詞","q":"Does Mike ___ natto? 空所に入る形は？","opts":["likes","liked","like","liking"],"a":2,"why":"Does が三人称単数現在の形をすでに表しているため、一般動詞は原形 like にします。"},{"cat":"疑問文・助動詞","q":"Did you ___ your alarm yesterday? 空所に入る形は？","opts":["turned off","turn off","turning off","to turn off"],"a":1,"why":"Did が過去を表すため、その後ろの一般動詞は原形 turn にします。"},{"cat":"疑問文・助動詞","q":"can / should / will の直後に続く動詞の形は？","opts":["to不定詞","動名詞","過去形","動詞の原形"],"a":3,"why":"助動詞の後ろは動詞の原形です。例：can play / should eat / will hit。"},{"cat":"疑問文・助動詞","q":"「明日は早く起きる必要はない」を表すのは？","opts":["must not get up","don't have to get up","can't get up","shouldn't have to got up"],"a":1,"why":"don't have to は「～する必要はない」。義務がないという意味で、禁止ではありません。"},{"cat":"疑問文・助動詞","q":"「図書館で大声で話してはいけない」を表すのは？","opts":["don't have to talk loudly","must not talk loudly","could not to talk loudly","should have talk loudly"],"a":1,"why":"must not は「～してはいけない」という禁止です。don't have to（～する必要はない）とは意味が異なります。"},{"cat":"疑問文・助動詞","q":"丁寧に「昼食を食べませんか」と誘う形は？","opts":["Would you like to have lunch?","Do you like have lunch?","Would you like having lunch?","Are you like to have lunch?"],"a":0,"why":"Would you like to + 動詞の原形? は丁寧な誘い・申し出です。"},{"cat":"接続詞・語順","q":"because の後ろに続くものは？","opts":["名詞だけ","動名詞だけ","主語 + 動詞を含む文","前置詞だけ"],"a":2,"why":"because は接続詞なので、後ろに主語 + 動詞を含む文が続きます。例：because it was important。"},{"cat":"接続詞・語順","q":"because of の後ろに続くものは？","opts":["主語 + 動詞の文","名詞（名詞句）","動詞の原形","疑問文"],"a":1,"why":"because of は前置詞句なので、後ろには名詞・名詞句が続きます。例：because of the rain。"},{"cat":"受動態","q":"「～される」を表す基本的な受動態の形は？","opts":["be動詞 + 過去分詞","be動詞 + 動名詞","have + 動詞の原形","do + 過去分詞"],"a":0,"why":"受動態は be動詞 + 過去分詞で作ります。例：The file is saved. / Rugby is played."},{"cat":"受動態","q":"「食べることができる」を受動態で表す形は？","opts":["can eat","can be eaten","can been eaten","can be eating"],"a":1,"why":"助動詞 + be + 過去分詞で「～されることができる」。can be eaten が正しい形です。"},{"cat":"時制","q":"過去のある時点で「～していた」を表す形は？","opts":["have + 過去分詞","will + 動詞","was / were + 動詞-ing","had + 名詞"],"a":2,"why":"過去進行形は was / were + -ing です。例：I was reading manga at the time."},{"cat":"時制","q":"「家に着いたとき、母は夕食を作っていた」のように、背景の動作を表す形は？","opts":["When + 過去形, 主節は過去進行形","When + 現在形, 主節は現在完了","When + will, 主節は過去形","When + 過去完了, 主節は現在形"],"a":0,"why":"ある出来事（When I got home）を過去形、進行中だった背景（my mother was making dinner）を過去進行形で表せます。"},{"cat":"時制","q":"すでに決まっている近い未来の予定を表すのに使える形は？","opts":["現在進行形","過去進行形だけ","現在完了形だけ","受動態だけ"],"a":0,"why":"現在進行形は、近い未来の確定した予定にも使えます。例：I’m meeting a friend this afternoon."},{"cat":"時制","q":"be going to の後ろに続く形は？","opts":["動名詞","動詞の原形","過去形","過去分詞"],"a":1,"why":"be going to + 動詞の原形で、予定・意図・予測を表します。"},{"cat":"時制","q":"「その知らせを聞いてわくわくした」の excited の後ろに続く形は？","opts":["to + 動詞の原形","動詞の過去形","動名詞だけ","主語 + 動詞の疑問文"],"a":0,"why":"be excited to do で「～してわくわくする」。to hear the news の形です。"},{"cat":"比較","q":"「この歌は私と同じくらい古い」の形は？","opts":["as old than I am","more old as I am","as old as I am","oldest as I am"],"a":2,"why":"as + 形容詞の原級 + as で「～と同じくらい…」。"},{"cat":"比較","q":"「夏より秋のほうが好き」の形は？","opts":["like autumn more summer","like autumn better than summer","like better autumn summer than","like autumn as better summer"],"a":1,"why":"like A better than B で「BよりAのほうが好き」。"},{"cat":"比較","q":"「世界で最も有名なバンドの一つ」の形は？","opts":["one of the most famous band","one of most famous bands","one of the most famous bands","one of the famousest bands"],"a":2,"why":"one of the + 最上級 + 複数名詞。one of の後ろは複数名詞 bands です。"},{"cat":"間接疑問文","q":"I know where ___ のような間接疑問文で正しい語順は？","opts":["is the key","the key is","does the key be","the key does is"],"a":1,"why":"間接疑問文は疑問詞の後ろを「主語 + 動詞」の語順にします。例：I know where the key is."},{"cat":"間接疑問文","q":"「いつ出発すればよいかわからない」のように、疑問詞の後ろに続く形は？","opts":["疑問詞 + to + 動詞の原形","疑問詞 + 過去形","疑問詞 + 動詞-ingだけ","疑問詞 + 助動詞 + 主語"],"a":0,"why":"疑問詞 + to do で「いつ・どこで・どうやって～すべきか」を表します。例：when to leave。"},{"cat":"現在完了","q":"「～したことがある」という経験を表す基本形は？","opts":["過去形だけ","have / has + 過去分詞","be + 動詞-ing","will + 動詞の原形"],"a":1,"why":"現在完了形 have / has + 過去分詞は経験・継続・完了などを表します。経験の例：I’ve swum with dolphins."},{"cat":"現在完了","q":"Have you ever ___ durian? 空所に入る形は？","opts":["try","tried","trying","to try"],"a":1,"why":"Have you ever + 過去分詞? で「今までに～したことがありますか」。try の過去分詞は tried です。"},{"cat":"現在完了","q":"「ちょうど～したところだ」を表す語と形の組み合わせは？","opts":["yet + 過去形","ever + 動名詞","just + have / has + 過去分詞","already + to不定詞"],"a":2,"why":"have / has just + 過去分詞で「ちょうど～したところ」。例：I’ve just fallen out of bed."},{"cat":"現在完了","q":"現在完了形で for six days の for が表すものは？","opts":["開始した時点","期間","理由","回数"],"a":1,"why":"for は「～の間」という期間を表します。since は「～以来」という開始時点を表します。"},{"cat":"現在完了","q":"現在完了形で「初めて海外に行って以来ずっと」を表すのに使うのは？","opts":["ever since + 過去の出来事","for + 場所","yet + 肯定文","ago + 現在完了形"],"a":0,"why":"ever since は「～して以来ずっと」。後ろに過去の出来事を表す節などが続きます。"},{"cat":"現在完了","q":"「今週ずっと発音を練習している」のように動作の継続を強調する形は？","opts":["have / has been + 動詞-ing","have / has + 名詞","was / were + 過去分詞","will have + 動詞の原形"],"a":0,"why":"現在完了進行形 have / has been + -ing は、過去から現在まで続く動作を表します。"},{"cat":"現在完了","q":"否定文で「まだ～していない」を表す yet の位置は？","opts":["文頭だけ","主語の直後","文末","動詞の直前だけ"],"a":2,"why":"現在完了の否定文では yet を文末に置くのが基本です。例：I haven’t heard back from her yet."},{"cat":"関係詞","q":"関係代名詞 who / which の後ろの節で、関係代名詞が主語の働きをするときの形は？","opts":["who / which + 動詞","who / which + 主語 + 動詞","who / which + 前置詞だけ","who / which + to不定詞だけ"],"a":0,"why":"主格の関係代名詞は後ろの節の主語になるため、who / which の後ろに動詞が続きます。例：the boy who is playing the keyboard。"},{"cat":"関係詞","q":"目的格の関係代名詞を省略できるのは、どのような場合？","opts":["関係代名詞が主語のとき","関係代名詞が目的語のとき","前置詞の直後に置くとき","コンマの直後のとき"],"a":1,"why":"目的格の関係代名詞は省略できます。例：the key (that) I’m looking for。主格は通常省略できません。"},{"cat":"関係詞","q":"関係副詞 where の後ろに続く節の基本的な特徴は？","opts":["主語や目的語が欠けた不完全な文","主語・目的語などがそろった文","必ず疑問文","必ず受動態"],"a":1,"why":"where は場所を表す副詞の働きをします。後ろは基本的に主語・動詞・必要な目的語などがそろった文です。"},{"cat":"関係詞","q":"時を表す先行詞 the day を説明する関係副詞は？","opts":["where","why","when","whose"],"a":2,"why":"when は時を表します。the day when we first met のように使います。"},{"cat":"関係詞","q":"理由を表す先行詞 reason を説明する関係副詞は？","opts":["why","where","when","who"],"a":0,"why":"why は理由を表し、the reason why ... の形で使います。for which と言い換えられることもあります。"},{"cat":"関係詞","q":"前置詞を関係代名詞の前に出す形で、人を表すのは？","opts":["前置詞 + that","前置詞 + whom","前置詞 + who（主格）","前置詞 + what"],"a":1,"why":"人には前置詞 + whom、物・事には前置詞 + which を使います。この位置に that は置けません。"},{"cat":"関係詞","q":"非制限用法の関係詞節を表すとき、通常使う句読点は？","opts":["セミコロンで必ず囲む","コンマで区切る","引用符で囲む","句読点は使えない"],"a":1,"why":"非制限用法は補足説明を加える用法で、関係詞節の前にコンマを置きます。例：This snack, which is made in Japan, ..."},{"cat":"関係詞","q":"「～の」という所有・所属を表す関係詞の形は？","opts":["who + 動詞","whose + 名詞","which + 前置詞","what + 名詞"],"a":1,"why":"whose + 名詞で「その人／物の～」を表します。人だけでなく物や国にも使えます。"},{"cat":"主語と動詞","q":"Each student ___ their own opinion. 空所に入る形は？","opts":["share","shares","sharing","have shared"],"a":1,"why":"each + 単数名詞は文法上、単数扱いです。現在形の動詞には -s がつきます。"},{"cat":"文型・表現","q":"「AをBに加える」を表す語順は？","opts":["add A with B","add A to B","add A for B","add A at B"],"a":1,"why":"add A to B で「AをBに加える」。例：add some mushrooms to my soup。"},{"cat":"文型・表現","q":"explain を使って「その問題を彼女に説明する」と言う正しい形は？","opts":["explain her the problem","explain the problem to her","explain to the problem her","explain the problem for her"],"a":1,"why":"explain A to B（AをBに説明する）の語順です。explain は通常 explain 人 A の形にはしません。"},{"cat":"文型・表現","q":"「～するのに45分かかる」を表す文の始め方は？","opts":["There takes 45 minutes","It takes 45 minutes","It has 45 minutes to","This spends 45 minutes"],"a":1,"why":"It takes + 時間 + to do で「～するのに…時間がかかる」。"},{"cat":"文型・表現","q":"「～のおかげで」を表す thanks to の後ろに続くものは？","opts":["名詞・名詞句","主語 + 動詞の文だけ","動詞の原形だけ","疑問詞 + to不定詞"],"a":0,"why":"thanks to は前置詞句なので、後ろには名詞・名詞句が続きます。例：Thanks to you。"},{"cat":"文型・表現","q":"「宿題で忙しい」を表す正しい形は？","opts":["busy for my homework","busy with my homework","busy at my homework","busy by my homework"],"a":1,"why":"be busy with ～ で「～で忙しい」。with の後ろに名詞を置きます。"}];
 QUIZ.forEach((q,i)=>{q.qid=i+1});
 
-const STORE='moment_english_95_v1';
+const STORE='moment_english_95_teacher_test_v1';
 const $=id=>document.getElementById(id);
 const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -253,7 +253,7 @@ const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1
 const defaultState=()=>({points:0,totalAttempts:0,totalCorrect:0,studyDays:{},itemStats:{},quizStats:{},bestStreak:0,voiceURI:'',voiceGender:'google-us-female',lastMode:'oral',soundEnabled:true,feedbackStyle:'both'});
 let state=loadState();
 function loadState(){try{const raw=JSON.parse(localStorage.getItem(STORE)||'{}');const v={...defaultState(),...raw};v.itemStats=v.itemStats||{};v.quizStats=v.quizStats||{};v.voiceGender='google-us-female';if(v.dataRevision!=='74-ask-to-v1'){delete v.itemStats['74'];v.dataRevision='74-ask-to-v1'}if(v.feedbackStyle==='sound')v.feedbackStyle='both';v.reactionPrefsUpdated=true;return v}catch(e){return defaultState()}}
-function saveState(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+function saveState(){if(window.cloudSave)window.cloudSave();}
 let mode='oral',pool=[],index=0,current=null,answered=false,recorded=false,seconds=10,timerId=null,monthCursor=new Date(),selectedDate=todayKey(),voices=[],selectedVoice=null,timerEnd=0;
 function norm(s){return (s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']/g,' ').replace(/\s+/g,' ').trim()}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -339,20 +339,22 @@ function getStreak(){const cursor=parseDate(todayKey());if(!state.studyDays[toda
 function updateBestStreak(){state.bestStreak=Math.max(state.bestStreak||0,getStreak())}
 function dayRecord(){const k=todayKey();if(!state.studyDays[k])state.studyDays[k]={study:0,attempts:0,correct:0,oral:0,practice:0,cloze:0,grammar:0};const r=state.studyDays[k];r.oral??=0;r.practice??=0;r.cloze??=0;r.grammar??=0;return r}
 function recordStudy(attempted=false,correct=false,outcome=null){
- if(recorded)return;recorded=true;
- const d=dayRecord();d.study++;
- if(mode==='oral')d.oral++;else if(mode==='practice')d.practice++;else if(mode==='cloze')d.cloze++;else d.grammar++;
+ if(recorded)return;
+ if(attempted && !window.queueEvaluation?.(mode,mode==='grammar'?current.qid:current.no,outcome||(correct?'correct':'wrong'))) { alert('評価記録を端末に保存できませんでした。先生に連絡してください。'); }
+ recorded=true;
+ const d=attempted?dayRecord():null;
+ if(attempted){d.study++;if(mode==='oral')d.oral++;else if(mode==='practice')d.practice++;else if(mode==='cloze')d.cloze++;else d.grammar++;}
  const resolved=outcome||(correct?'correct':(attempted?'wrong':'viewed'));
  if(mode==='grammar'&&current?.qid){
   state.quizStats=state.quizStats||{};const k=String(current.qid),rec=state.quizStats[k]||{seen:0,attempts:0,correct:0,wrong:0,near:0,successStreak:0};
-  rec.seen=(rec.seen||0)+1;rec.lastStudied=todayKey();
-  if(attempted){rec.attempts=(rec.attempts||0)+1;rec.lastOutcome=resolved;if(resolved==='correct'){rec.correct=(rec.correct||0)+1;rec.successStreak=(rec.successStreak||0)+1}else{if(resolved==='near')rec.near=(rec.near||0)+1;else rec.wrong=(rec.wrong||0)+1;rec.successStreak=0}}
+  if(rec.lastOutcome&&!rec.lastAnswerDay&&rec.lastStudied)rec.lastAnswerDay=rec.lastStudied;rec.seen=(rec.seen||0)+1;rec.lastStudied=todayKey();
+  if(attempted){rec.attempts=(rec.attempts||0)+1;rec.lastOutcome=resolved;rec.lastAnswerDay=todayKey();if(resolved==='correct'){rec.correct=(rec.correct||0)+1;rec.successStreak=(rec.successStreak||0)+1}else{if(resolved==='near')rec.near=(rec.near||0)+1;else rec.wrong=(rec.wrong||0)+1;rec.successStreak=0}}
   state.quizStats[k]=rec;
  }else if(mode!=='grammar'&&current?.no){
   state.itemStats=state.itemStats||{};const k=String(current.no),item=state.itemStats[k]||{seen:0,attempts:0,correct:0};
   item.modes=item.modes||{};const mr=item.modes[mode]||{seen:0,attempts:0,correct:0,wrong:0,near:0,successStreak:0};
-  item.seen=(item.seen||0)+1;item.lastStudied=todayKey();mr.seen=(mr.seen||0)+1;mr.lastStudied=todayKey();
-  if(attempted){item.attempts=(item.attempts||0)+1;mr.attempts=(mr.attempts||0)+1;mr.lastOutcome=resolved;if(resolved==='correct'){item.correct=(item.correct||0)+1;mr.correct=(mr.correct||0)+1;mr.successStreak=(mr.successStreak||0)+1}else{if(resolved==='near'){mr.near=(mr.near||0)+1;item.near=(item.near||0)+1}else{mr.wrong=(mr.wrong||0)+1;item.wrong=(item.wrong||0)+1}mr.successStreak=0}}
+  item.seen=(item.seen||0)+1;item.lastStudied=todayKey();if(mr.lastOutcome&&!mr.lastAnswerDay&&mr.lastStudied)mr.lastAnswerDay=mr.lastStudied;mr.seen=(mr.seen||0)+1;mr.lastStudied=todayKey();
+  if(attempted){item.attempts=(item.attempts||0)+1;mr.attempts=(mr.attempts||0)+1;mr.lastOutcome=resolved;mr.lastAnswerDay=todayKey();if(resolved==='correct'){item.correct=(item.correct||0)+1;mr.correct=(mr.correct||0)+1;mr.successStreak=(mr.successStreak||0)+1}else{if(resolved==='near'){mr.near=(mr.near||0)+1;item.near=(item.near||0)+1}else{mr.wrong=(mr.wrong||0)+1;item.wrong=(item.wrong||0)+1}mr.successStreak=0}}
   item.modes[mode]=mr;state.itemStats[k]=item;
  }
  if(attempted){d.attempts++;state.totalAttempts++;if(correct){d.correct++;state.totalCorrect++}}
@@ -548,7 +550,7 @@ function answerQuiz(i){
 function revealPractice(){if(mode!=='practice'||answered)return;showPracticeAnswer(false,false)}
 function finishSession(){clearTimer();$('questionArea').classList.add('hidden');$('completeArea').classList.remove('hidden');const rec=state.studyDays[todayKey()]||{},core=(rec.oral||0)+(rec.practice||0)+(rec.cloze||0),grammar=rec.grammar||0;$('completeText').textContent=`${pool.length}問のセットが終了しました。今日の学習：①〜③ ${core} / 10問、④ ${grammar} / 10問。両方の目標達成を目指しましょう。`;$('questionProgress').style.width='100%'}
 function nextQuestion(){if(!answered)return;if(mode==='oral'&&!recorded)return;index++;renderQuestion();}
-function skip(){clearTimer();if(mode==='grammar'&&!answered){recordStudy(true,false,'wrong');handleResultFeedback('wrong');$('feedback').className='feedback bad';$('feedback').textContent='パスしました。復習対象に追加しました。';$('afterActions').classList.remove('hidden');$('grammarArea').classList.add('hidden');answered=true;return}index++;renderQuestion()}
+function skip(){clearTimer();if(mode==='grammar'&&!answered){recordStudy(false,false,'viewed');handleResultFeedback('wrong');$('feedback').className='feedback bad';$('feedback').textContent='パスしました。学習回数・ノルマには加算されません。';$('afterActions').classList.remove('hidden');$('grammarArea').classList.add('hidden');answered=true;return}index++;renderQuestion()}
 function newSession(){buildPool()}
 function renderCalendar(){const y=monthCursor.getFullYear(),m=monthCursor.getMonth();$('monthLabel').textContent=`${y}年 ${m+1}月`;const first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),wrap=$('calendar');wrap.innerHTML='';['月','火','水','木','金','土','日'].forEach(w=>{const el=document.createElement('div');el.className='weekday';el.textContent=w;wrap.append(el)});for(let i=0;i<offset;i++){const e=document.createElement('div');e.className='day empty';wrap.append(e)}for(let d=1;d<=days;d++){const dt=new Date(y,m,d),k=dateKey(dt),rec=state.studyDays[k],b=document.createElement('button');b.className='day'+(k===todayKey()?' today':'')+(rec?.study?' studied':'')+(k===selectedDate?' selected':'');b.textContent=d;b.title=rec?.study?`${rec.study}問学習`:`${k}`;b.addEventListener('click',()=>{selectedDate=k;renderCalendar()});wrap.append(b)}const rec=state.studyDays[selectedDate];$('calendarInfo').textContent=rec?.study?`${selectedDate}：${rec.study}問学習（10秒 ${rec.oral||0} / 英作文 ${rec.practice||0} / 空所 ${rec.cloze||0} / 文法 ${rec.grammar||0}）`:`${selectedDate}：学習記録はありません。`}
 function hintText(q){let p=(q.point||'').replace(/（[^）]*）/g,'').replace(/※.*$/,'').replace(/\s+/g,' ').trim();if(!p)p='主語と動詞を先に決め、文の中心から作りましょう。';return `ヒント：${p}\nまずはこの表現・文法ポイントを使い、主語と動詞を組み立ててみましょう。`}
@@ -586,6 +588,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&!e.repeat&&!e.isComposing){
   if(e.ctrlKey||e.metaKey)return;
   const target=e.target;
+  if(target?.closest('#cloudPanel'))return;
   if(target&&target.tagName==='SELECT')return;
   if(target&&target.tagName==='BUTTON'&& !target.disabled){
    if(['next','acceptAlt','oralCorrect','oralNear','oralRetry'].includes(target.id))return; // use the button's native action
@@ -617,6 +620,135 @@ document.addEventListener('keydown',e=>{
 });
 if('speechSynthesis'in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices;setTimeout(populateVoices,700)}
 renderStats();renderCalendar();updateSoundButton();updateFeedbackStyle();setMode(['oral','practice','cloze','grammar'].includes(state.lastMode)?state.lastMode:'oral');
+</script>
+
+<script>
+window.addEventListener("error",()=>{document.getElementById("cloudStatus").textContent="アプリの初期化エラー。ChromeのConsoleを確認してください。";});
+(()=>{
+const url='https://vqqhxejenuouizxdczep.supabase.co', key='sb_publishable_rr2fXIyc1oO5H6WbFn03uQ_vHfqiWpn';
+let schoolYear=null, legacyAllowed=false;
+let session=null, rev=null, baseline='', busy=false, conflict=false, timer=null;
+const $=id=>document.getElementById(id);
+const main=document.querySelector('main'), status=t=>$('cloudStatus').textContent=t;
+const snapshot=()=>JSON.stringify(state);
+const canImport=()=>!!session&&schoolYear===2026&&legacyAllowed===true;
+function showYear(){ $('yearLabel').textContent=schoolYear?`${schoolYear}年度`:"年度情報なし"; $('legacyControls').hidden=!canImport(); }
+const oldCache=()=>STORE+':'+session.user.id;
+const cache=()=>oldCache()+':journal-v5:'+schoolYear;
+let observed='';
+const journalPrefix=()=>cache()+':op:';
+function journal(){return Object.keys(localStorage).filter(k=>k.startsWith(journalPrefix())).sort().map(k=>({key:k,...JSON.parse(localStorage.getItem(k))}));}
+function capture(){const now=snapshot();if(!observed){observed=now;return;}if(now===observed)return;const id=crypto.randomUUID();localStorage.setItem(journalPrefix()+String(Date.now()).padStart(13,'0')+':'+id,JSON.stringify({id,base:JSON.parse(observed),local:JSON.parse(now)}));observed=now;}
+function adopt(row){rev=row?.revision??null;state={...defaultState(),...(row?.state||{})};baseline=snapshot();for(const op of journal())if(!state.syncReceipts?.includes(op.id))state=rebase(op.base,op.local,state);observed=snapshot();backup();}
+function backup(){localStorage.setItem(cache(),JSON.stringify({state,rev,baseline}));}
+let evaluationBusy=false, evaluationRetry=0;
+const evaluationPrefix=()=>STORE+':evaluation:'+schoolYear+':'+session.user.id+':';
+function pendingEvaluation(){const prefix=evaluationPrefix();return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>({key:k,event:JSON.parse(localStorage.getItem(k))})).sort((a,b)=>a.event.client_studied_at.localeCompare(b.event.client_studied_at));}
+function evaluationStatus(t){$('evaluationStatus').textContent='評価記録：'+t;}
+window.queueEvaluation=(mode,no,result)=>{
+ if(!session||!Number.isInteger(schoolYear))return false;
+ try{const event={event_id:crypto.randomUUID(),mode:{oral:1,practice:2,cloze:3,grammar:4}[mode],question_no:no,result,source:navigator.onLine?'online':'offline',client_studied_at:new Date().toISOString()};
+ localStorage.setItem(evaluationPrefix()+event.event_id,JSON.stringify(event));evaluationStatus('端末に保存・送信待ち');return true;
+ }catch(e){evaluationStatus('端末保存失敗。先生に連絡してください。');return false;}
+};
+async function flushEvaluation(){
+ if(!session||evaluationBusy||!navigator.onLine||Date.now()<evaluationRetry)return;
+ evaluationBusy=true;const owner=session.user.id,year=schoolYear;
+ try{const batch=pendingEvaluation().slice(0,50);if(!batch.length){evaluationStatus('送信待ちなし');return;}
+ const data=await request('/functions/v1/smooth-worker','POST',{events:batch.map(x=>x.event)});
+ if(!session||session.user.id!==owner||schoolYear!==year||data.success!==true||data.school_year!==year||!Array.isArray(data.acknowledged))throw Error('確認応答が不正です');
+ const ack=new Set(data.acknowledged);for(const x of batch)if(ack.has(x.event.event_id))localStorage.removeItem(x.key);
+ const remaining=pendingEvaluation().length;evaluationStatus(remaining?remaining+'件送信待ち':'送信済み（評価確定ではありません）');
+ if(remaining)evaluationRetry=Date.now()+3000;
+ }catch(e){evaluationRetry=Date.now()+60000;evaluationStatus('送信保留・端末に保持。自動再試行します。 ('+String(e.message||e).slice(0,160)+')');}finally{evaluationBusy=false;}
+}
+setInterval(flushEvaluation,5000);
+window.addEventListener('online',flushEvaluation);
+let refreshing=null;
+async function refreshSession(){
+ if(refreshing)return refreshing;
+ const previous=session;
+ refreshing=(async()=>{if(!previous?.refresh_token)throw Error('再ログインが必要です');
+ const r=await fetch(url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:previous.refresh_token})});
+ const data=await r.json();if(!r.ok||!data.access_token||!data.refresh_token||data.user?.id!==previous.user.id)throw Error('認証更新失敗。記録を保持しています');
+ session={...previous,...data,expires_at:Math.floor(Date.now()/1000)+(data.expires_in||3600)};
+ })();try{await refreshing;}finally{refreshing=null;}
+}
+async function request(path,method='GET',body,auth=true){
+ if(auth&&session?.expires_at&&session.expires_at<Date.now()/1000+60)await refreshSession();
+ const send=()=>fetch(url+path,{method,headers:{apikey:key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+session.access_token,...(path.startsWith('/rest/v1/')?{Prefer:'return=representation'}:{})}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ let r=await send();if(auth&&r.status===401){await refreshSession();r=await send();}
+ const data=await r.json();if(!r.ok)throw Error('HTTP '+r.status+' '+(data.error||data.message||''));return data;
+}
+const path=()=>'/rest/v1/student_progress?user_id=eq.'+session.user.id;
+function redraw(){renderStats();renderCalendar();updateSoundButton();updateFeedbackStyle();setMode(['oral','practice','cloze','grammar'].includes(state.lastMode)?state.lastMode:'oral');}
+window.cloudSave=()=>{if(!session)return;try{capture();backup();}catch(e){main.inert=true;status('端末保存失敗。学習を中断してください。');return;}clearTimeout(timer);if(!conflict)timer=setTimeout(sync,1200);};
+// Rebase only new changes against the last acknowledged snapshot.
+const additive=new Set(['points','totalAttempts','totalCorrect','study','attempts','correct','oral','practice','cloze','grammar','seen','wrong','near']);
+function rebase(base,local,remote,key=''){
+ if(JSON.stringify(base)===JSON.stringify(local))return remote;
+ if(key==='legacyReceipts'||key==='syncReceipts')return [...new Set([...(remote||[]),...(local||[])])];
+ if(key==='legacyArchive')return {...(remote||{}),...(local||{})};
+ if(key==='lastStudied'||key==='lastAnswerDay')return [remote||'',local||''].sort().pop();
+ if(key==='bestStreak')return Math.max(remote||0,local||0);
+ if(typeof local==='number'&&additive.has(key))return Math.max(0,(remote||0)+local-(base||0));
+ if(obj(local)){const out={...(obj(remote)?remote:{})};for(const k of Object.keys(local))out[k]=rebase(base?.[k],local[k],out[k],k);return out;}
+ return local;
+}
+function refreshDisplay(){renderStats();renderCalendar();renderNumberGrid();}
+function applyJournal(remote,ops){let merged=JSON.parse(JSON.stringify(remote));const receipts=new Set(merged.syncReceipts||[]);for(const op of ops){if(receipts.has(op.id))continue;merged=rebase(op.base,op.local,merged);receipts.add(op.id);}merged.syncReceipts=[...receipts];return merged;}
+async function sync(){if(!session||busy||conflict)return;busy=true;main.inert=true;try{
+ capture();
+ for(let i=0;i<5;i++){
+ const rows=await request(path()+'&select=state,revision');const row=rows[0];const ops=journal();const remote={...defaultState(),...(row?.state||{})};
+ const todo=ops.filter(op=>!remote.syncReceipts?.includes(op.id));
+ let saved=row;
+ if(todo.length){const merged=applyJournal(remote,todo);const result=row?await request(path()+'&revision=eq.'+row.revision,'PATCH',{state:merged,revision:row.revision+1,updated_at:new Date().toISOString()}):await request('/rest/v1/student_progress','POST',{user_id:session.user.id,state:merged,revision:1});if(!result.length)continue;saved=result[0];if(!saved.state)throw Error('保存確認が不正です');}
+ for(const op of ops)if(saved?.state?.syncReceipts?.includes(op.id))localStorage.removeItem(op.key);
+ adopt(saved);refreshDisplay();status('同期済み');return;
+ }throw Error('同時更新が続いています。再度同期してください');
+ }catch(e){status('同期失敗：'+e.message+'。端末記録を保持しています。');}finally{busy=false;main.inert=false;}}
+$('registerMode').onchange=()=>{const on=$('registerMode').checked;$('activationLabel').hidden=!on;$('activationCode').disabled=!on;$('activationCode').required=on;$('authSubmit').textContent=on?'初回登録':'ログイン';};
+$('cloudLogin').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;try{status('接続中…');const data=await request('/functions/v1/student-auth','POST',{action:$('registerMode').checked?'register':'login',login_id:$('cloudId').value,pin:$('cloudPin').value,...($('registerMode').checked?{activation_code:$('activationCode').value.trim().toUpperCase()}: {})},false);session=data.session;schoolYear=Number.isInteger(data.school_year)?data.school_year:null;legacyAllowed=data.legacy_import_allowed===true;showYear();if(!Number.isInteger(schoolYear)||!session?.access_token||!session?.user?.id)throw Error('認証応答が不正です');$('cloudPin').value='';$('activationCode').value='';status('認証成功・学習記録を取得中…');const rows=await request(path()+'&select=state,revision');const old=localStorage.getItem(oldCache());const pending=localStorage.getItem(oldCache()+':pending-v5');if(old||pending){const archive=cache()+':v4-archive';if(!localStorage.getItem(archive))localStorage.setItem(archive,JSON.stringify({old,pending}));}adopt(rows[0]);main.inert=false;main.style.display='';$('cloudLogin').hidden=true;$('cloudActions').hidden=false;redraw();status('ログイン成功');if(canImport())previewDevice();timer=setTimeout(sync,100); }catch(e){const stage=session?'学習記録取得・初期化':'認証通信';session=null;schoolYear=null;legacyAllowed=false;showYear();main.inert=true;main.style.display='none';$('cloudLogin').hidden=false;$('cloudActions').hidden=true;status(stage+'失敗：'+e.message);}finally{busy=false;}};
+$('cloudSync').onclick=()=>{sync();flushEvaluation();};$('cloudLogout').onclick=async()=>{if(busy||evaluationBusy)return;await sync();await flushEvaluation();if(pendingEvaluation().length){status('評価記録が未送信です。ログアウトを中止しました。');return;}if(journal().length||snapshot()!==baseline){status('未同期の記録があります。ログアウトを中止しました。');return;}clearTimeout(timer);session=null;location.reload();};
+window.addEventListener('online',sync);
+setInterval(()=>{if(session&&!busy&&navigator.onLine&&(journal().length||snapshot()!==baseline))sync();},15000);
+setInterval(()=>{if(session&&!busy&&session.expires_at&&session.expires_at<Date.now()/1000+120)refreshSession().catch(e=>status(e.message));},30000);
+window.addEventListener('keydown',e=>{if(!session){e.stopImmediatePropagation();}},true);
+// Legacy evidence is isolated from the live counters and evaluation ledger.
+const legacyKey='moment_english_95_v1';
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const count=x=>Number.isSafeInteger(x)&&x>=0?x:0;
+function canonical(x){if(Array.isArray(x))return x.map(canonical);if(obj(x))return Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]));return x;}
+function validateLegacy(raw){
+ if(typeof raw!=='string'||new TextEncoder().encode(raw).length>500000)throw Error('旧記録が大きすぎます');
+ const b=JSON.parse(raw);if(!obj(b)||!obj(b.studyDays)||!obj(b.itemStats)||!obj(b.quizStats||{}))throw Error('旧記録の形式が違います');
+ for(const k of ['points','totalAttempts','totalCorrect'])if(!Number.isSafeInteger(b[k])||b[k]<0)throw Error('数値が不正です');
+ if(b.totalCorrect>b.totalAttempts)throw Error('正解数が不正です');
+ for(const [d,v] of Object.entries(b.studyDays)){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!obj(v))throw Error('日別記録が不正です');for(const k of ['oral','practice','cloze','grammar','study','attempts','correct'])if(v[k]!==undefined&&(!Number.isSafeInteger(v[k])||v[k]<0))throw Error('日別回数が不正です');}
+ return {points:b.points,totalAttempts:b.totalAttempts,totalCorrect:b.totalCorrect,studyDays:b.studyDays,itemStats:b.itemStats,quizStats:b.quizStats||{},bestStreak:count(b.bestStreak)};
+}
+let selectedBackup=null;
+function preview(raw){selectedBackup=null;$('backupApply').disabled=true;$('legacyDownload').disabled=true;const b=validateLegacy(raw);selectedBackup={raw,b};$('backupPreview').textContent=`旧記録：${b.totalAttempts}問 / 正解 ${b.totalCorrect}問 / ${b.points}ポイント\n記録日：${Object.keys(b.studyDays).sort().join('、')||'なし'}\n現在の解答数：${state.totalAttempts}問\n提出済み旧記録：${Object.keys(state.legacyArchive||{}).length}件\n旧記録は教員確認用に保存し、現行の成績・ポイントには加算しません。`;$('backupApply').disabled=false;$('legacyDownload').disabled=false;}
+function previewDevice(){try{const raw=localStorage.getItem(legacyKey);if(raw){preview(raw);$('legacyNotice').textContent='この端末に旧記録があります。本人の記録か確認してください。';}else{$('legacyNotice').textContent='この端末に旧記録はありません。';}}catch(e){$('legacyNotice').textContent=e.message;}}
+$('legacyImport').onclick=previewDevice;
+$('backupFile').onchange=async()=>{selectedBackup=null;$('backupApply').disabled=true;$('legacyDownload').disabled=true;try{const f=$('backupFile').files[0];if(!f)return;if(f.size>500000)throw Error('ファイルが大きすぎます');const owner=session?.user.id;const raw=await f.text();if(!canImport()||session.user.id!==owner)throw Error('再ログインしてください');preview(raw);}catch(e){$('backupPreview').textContent=e.message;}};
+$('legacyDownload').onclick=()=>{if(!selectedBackup)return;const u=URL.createObjectURL(new Blob([selectedBackup.raw],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='shunkan95-legacy-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+$('backupApply').onclick=async()=>{
+ if(!canImport()||busy||!selectedBackup)return;
+ if(!confirm('現在ログイン中の本人の旧記録ですか？ 教員確認用に提出します。'))return;
+ const owner=session.user.id, chosen=selectedBackup; $('backupApply').disabled=true;
+ try{const normalized=JSON.stringify(canonical(chosen.b));const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalized))),x=>x.toString(16).padStart(2,'0')).join('');
+ if(!canImport()||session.user.id!==owner||busy)throw Error('同期完了後に再試行してください');
+ localStorage.setItem(cache()+':legacy:'+hash,chosen.raw);
+ if(!state.legacyArchive?.[hash]){state.legacyArchive={...(state.legacyArchive||{}),[hash]:{snapshot:chosen.b,review:'pending',submittedAt:new Date().toISOString()}};capture();backup();}
+ await sync();
+ const confirmed=JSON.parse(baseline||'{}').legacyArchive?.[hash];
+ $('legacyNotice').textContent=confirmed?'提出済み（教員確認待ち）。元の記録は保持しています。':'端末に保存しました。同期を再試行してください。';
+ }catch(e){$('legacyNotice').textContent='提出保留：'+e.message;}finally{$('backupApply').disabled=false;}
+};
+status('登録済みの方はログインしてください。初めての方は先生から配布された登録コードを使用してください。');
+})();
 </script>
 </body>
 </html>
